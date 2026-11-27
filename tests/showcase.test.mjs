@@ -901,6 +901,11 @@ test("Static B2B pilot structure, posters, privacy notice & hero sync", () => {
   const authorPhotoPath = path.join(ROOT_DIR, "author-andrzej-kowalczyk.jpg");
   assert.equal(fs.existsSync(authorPhotoPath), true, "author-andrzej-kowalczyk.jpg must exist");
   assert.ok(fs.statSync(authorPhotoPath).size < 90000, "author-andrzej-kowalczyk.jpg must be < 90 000 B");
+  assert.match(html, /href="styles\.css\?v=[a-z0-9_-]+"/i, "styles.css must include cache-busting version query");
+  assert.match(html, /src="app\.js\?v=[a-z0-9_-]+"/i, "app.js must include cache-busting version query");
+  const authorImgTag = html.match(/<img[^>]*class="author-photo"[^>]*>/i)?.[0] || "";
+  assert.ok(authorImgTag.length > 0, "Missing .author-photo img tag");
+  assert.doesNotMatch(authorImgTag, /\bloading="lazy"/i, ".author-photo should load eagerly for #kontakt anchor jumps");
   assert.doesNotMatch(html + js, /crm-02-webhook\.mp4/);
 
   const normalizeCopy = (raw) => raw.replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
