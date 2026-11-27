@@ -17,3 +17,9 @@ Thumbs.db
 .DS_Store
 .vscode/
 .idea/
+
+# Local-only Antigravity workspace customizations (skills, rules, MCP plugins)
+.agents/
+.agent/
+_agents/
+_agent/
