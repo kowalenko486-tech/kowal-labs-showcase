@@ -222,6 +222,7 @@ function matchesSelector(node, selector) {
 function mountAppHarness({
   reducedMotion = false,
   supportsIntersectionObserver = true,
+  supportsViewTransition = false,
   initialHash = "",
   initialSearch = "",
   fetchImpl = null
@@ -232,6 +233,7 @@ function mountAppHarness({
   const winListeners = new Map();
   const clipboardWrites = [];
   const fetchCalls = [];
+  const vtCalls = [];
   const locationObj = {
     href: "https://kowallabs.test/" + initialSearch + initialHash,
     hash: initialHash,
@@ -309,6 +311,7 @@ function mountAppHarness({
   crmDemoVideo.muted = true;
   const crmDeviceBadge = createFakeElement("span", "crm-device-badge");
   const crmClipFilename = createFakeElement("span", "crm-clip-filename");
+  const crmPlayToggle = createFakeElement("button", "crm-play-toggle");
   const crmAudioToggle = createFakeElement("button", "crm-audio-toggle");
   const crmOpenSpecBtn = createFakeElement("button", "crm-open-spec-btn");
   const crmBookDemoBtn = createFakeElement("a", "crm-book-demo-btn");
@@ -320,10 +323,15 @@ function mountAppHarness({
   crmSection.appendChild(crmDemoVideo);
   crmSection.appendChild(crmDeviceBadge);
   crmSection.appendChild(crmClipFilename);
+  crmSection.appendChild(crmPlayToggle);
   crmSection.appendChild(crmAudioToggle);
   crmSection.appendChild(crmOpenSpecBtn);
   crmSection.appendChild(crmBookDemoBtn);
   crmSection.appendChild(switchToAppsecBtn);
+
+  const pilotSection = createFakeElement("section", "wspolpraca");
+  const pilotApplyBtn = createFakeElement("a", "pilot-apply-btn");
+  pilotSection.appendChild(pilotApplyBtn);
 
   const agosSection = createFakeElement("section", "agos-battle");
   const agosOpenSpecBtn = createFakeElement("button", "agos-open-spec-btn");
@@ -395,6 +403,7 @@ function mountAppHarness({
   contactSection.appendChild(contactForm);
 
   main.appendChild(crmSection);
+  main.appendChild(pilotSection);
   main.appendChild(agosSection);
   main.appendChild(audytSection);
   main.appendChild(contactSection);
@@ -456,6 +465,14 @@ function mountAppHarness({
       }
     }
   };
+
+  if (supportsViewTransition) {
+    documentObj.startViewTransition = function (cb) {
+      vtCalls.push(1);
+      cb();
+      return { finished: Promise.resolve() };
+    };
+  }
 
   for (const node of collectAll(body)) {
     node._ownerDocument = documentObj;
@@ -553,6 +570,7 @@ function mountAppHarness({
     location: locationObj,
     clipboardWrites,
     fetchCalls,
+    vtCalls,
     observers,
     elements: {
       body,
@@ -574,12 +592,15 @@ function mountAppHarness({
       heroSecondaryCta,
       heroTelemetry,
       crmSection,
+      pilotSection,
+      pilotApplyBtn,
       agosSection,
       audytSection,
       contactSection,
       crmTabs,
       crmModuleDetail,
       crmDemoVideo,
+      crmPlayToggle,
       crmAudioToggle,
       crmOpenSpecBtn,
       crmBookDemoBtn,
@@ -736,7 +757,7 @@ test("Happy Path: WAI-ARIA tabs preserve DOM node identity & focus on click and 
   assert.ok(document.activeElement === secondTabRef, "Focus must stay on clicked tab");
   assert.equal(secondTabRef.getAttribute("aria-selected"), "true");
   assert.equal(secondTabRef.getAttribute("tabindex"), "0");
-  assert.equal(elements.crmDemoVideo.getAttribute("src"), "crm-02-webhook.mp4");
+  assert.equal(elements.crmDemoVideo.getAttribute("src"), "crm-02-webhook-v2.mp4");
 
   secondTabRef.dispatchEvent({ type: "keydown", key: "ArrowRight", target: secondTabRef });
   assert.ok(document.activeElement === crmButtons[2]);
@@ -856,4 +877,84 @@ test("Error & Security Path: Invalid fields block fetch; honeypot suppresses fet
   assert.equal(fallbackRun.elements.mailtoFallbackBtn.hidden, false);
   fallbackRun.elements.mailtoFallbackBtn.click();
   assert.ok(fallbackRun.location.href.startsWith("mailto:kowalenko2201@gmail.com?subject="));
+});
+
+test("Static B2B pilot structure, posters, privacy notice & hero sync", () => {
+  const html = readWorkspaceFile("index.html");
+  const js = readWorkspaceFile("app.js");
+
+  assert.match(html, /id="wspolpraca"/);
+  assert.match(html, /id="form-privacy"[^>]*>[\s\S]*Administratorem danych/);
+  assert.doesNotMatch(html, /0 POMYŁEK/);
+  assert.doesNotMatch(html, /WEBHOOK AI/);
+  assert.match(html, /poster="poster-crm-01\.jpg"/);
+
+  for (const posterFile of ["poster-crm-01.jpg", "poster-crm-02.jpg", "poster-crm-03.jpg"]) {
+    const fullPath = path.join(ROOT_DIR, posterFile);
+    assert.equal(fs.existsSync(fullPath), true, `${posterFile} must exist`);
+    assert.ok(fs.statSync(fullPath).size < 150000, `${posterFile} must be < 150 000 B`);
+  }
+
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, "crm-02-webhook.mp4")), false, "crm-02-webhook.mp4 must be removed");
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, "crm-02-webhook-v2.mp4")), true, "crm-02-webhook-v2.mp4 must exist");
+  assert.match(html, /src="author-andrzej-kowalczyk\.jpg"/);
+  const authorPhotoPath = path.join(ROOT_DIR, "author-andrzej-kowalczyk.jpg");
+  assert.equal(fs.existsSync(authorPhotoPath), true, "author-andrzej-kowalczyk.jpg must exist");
+  assert.ok(fs.statSync(authorPhotoPath).size < 90000, "author-andrzej-kowalczyk.jpg must be < 90 000 B");
+  assert.doesNotMatch(html + js, /crm-02-webhook\.mp4/);
+
+  const normalizeCopy = (raw) => raw.replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  const h1Match = html.match(/<h1[^>]*id="hero-heading"[^>]*>([\s\S]*?)<\/h1>/i);
+  const leadMatch = html.match(/<p[^>]*class="hero-lead"[^>]*id="hero-lead"[^>]*>([\s\S]*?)<\/p>/i);
+  assert.ok(h1Match && h1Match[1], "Hero h1#hero-heading must exist in HTML");
+  assert.ok(leadMatch && leadMatch[1], "Hero p.hero-lead#hero-lead must exist in HTML");
+  assert.ok(js.includes(normalizeCopy(h1Match[1])), "app.js must stay synced with HTML #hero-heading");
+  assert.ok(js.includes(normalizeCopy(leadMatch[1])), "app.js must stay synced with HTML #hero-lead");
+});
+
+test("Happy Path: Pilot section toggles with audience and pre-fills demo request", () => {
+  const { document, elements } = mountAppHarness();
+
+  assert.equal(elements.pilotSection.hidden, false);
+  elements.audienceBtns[1].click();
+  assert.equal(elements.pilotSection.hidden, true);
+  elements.audienceBtns[0].click();
+  assert.equal(elements.pilotSection.hidden, false);
+
+  elements.senderScope.value = "Automatyzacja procesów / Dedykowany system";
+  elements.pilotApplyBtn.click();
+  assert.equal(elements.senderScope.value, "Wdrożenie systemu B2B / InstallerCRM");
+  assert.ok(document.activeElement === elements.senderName);
+});
+
+test("Happy Path: Video play/pause toggle and dynamic poster update per module tab", () => {
+  const { elements, observers } = mountAppHarness();
+
+  assert.equal(observers.length, 1);
+  observers[0].trigger(true);
+  assert.equal(elements.crmDemoVideo.paused, false);
+
+  elements.crmPlayToggle.click();
+  assert.equal(elements.crmDemoVideo.paused, true);
+  assert.match(elements.crmPlayToggle.textContent, /Odtwórz/);
+
+  elements.crmPlayToggle.click();
+  assert.equal(elements.crmDemoVideo.paused, false);
+  assert.match(elements.crmPlayToggle.textContent, /Pauza/);
+
+  const crmButtons = elements.crmTabs.querySelectorAll('[role="tab"]');
+  crmButtons[1].click();
+  assert.equal(elements.crmDemoVideo.getAttribute("poster"), "poster-crm-02.jpg");
+});
+
+test("Happy Path & Edge Case: View Transitions run when supported and skip when reducedMotion is enabled", () => {
+  const withVt = mountAppHarness({ supportsViewTransition: true });
+  withVt.elements.audienceBtns[1].click();
+  assert.equal(withVt.vtCalls.length, 1);
+  assert.equal(withVt.elements.body.getAttribute("data-audience"), "appsec");
+
+  const reduced = mountAppHarness({ supportsViewTransition: true, reducedMotion: true });
+  reduced.elements.audienceBtns[1].click();
+  assert.equal(reduced.vtCalls.length, 0);
+  assert.equal(reduced.elements.body.getAttribute("data-audience"), "appsec");
 });

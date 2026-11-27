@@ -7,46 +7,49 @@
     {
       key: "cad",
       tabCode: "MODUŁ 01",
-      tabName: "CAD 2D & Auto-BOM",
-      tabMeta: "38.38 s // 2.43 MiB",
+      tabName: "Projekt dachu i materiały",
+      tabMeta: "Nagranie 38 s",
       videoSrc: "crm-01-cad-bom.mp4",
-      fileLabel: "crm-01-cad-bom.mp4 (2.43 MiB)",
+      poster: "poster-crm-01.jpg",
+      fileLabel: "Nagranie z działającego systemu · 38 s",
       badge: "MODUŁ 01/03 · CAD",
       kicker: "KROK PROJEKTOWY // GEOMETRIA DACHU + MATERIAŁY",
-      title: "Projektant Dachu Smart CAD 2D & Automatyczny BOM",
-      desc: "Handlowiec lub audytor kalibruje skalę na podkładzie (px/m), układa rzędy/bloki modułów PV na połaci, wyklucza kominy/lukarny z przeliczeniem mocy w locie i generuje kompletną listę montażową dla ekipy oraz hurtowni.",
+      title: "Projekt dachu na mapie i automatyczna lista materiałów",
+      desc: "Handlowiec zaznacza dach na zdjęciu satelitarnym, układa panele, omija kominy i lukarny, a system od razu przelicza moc i tworzy kompletną listę materiałów dla ekipy i hurtowni.",
       specs: [
-        "Kalibracja skali referencyjnej (px/m) i obrót precyzyjny (-5° / -1° / +1°)",
-        "Omijanie kominów i zacienień — natychmiastowa aktualizacja stringów",
-        "Auto-BOM: liczba modułów, klemy skrajne/środkowe, mb szyn, haki",
-        "Rekomendacja doboru falownika i podziału na niezależne łańcuchy MPPT"
+        "Skalowanie na podkładzie satelitarnym i precyzyjny obrót",
+        "Omijanie kominów i zacienień z przeliczeniem mocy w locie",
+        "Lista materiałów: moduły, klemy, szyny, haki",
+        "Podpowiedź doboru falownika i podziału na stringi"
       ]
     },
     {
       key: "webhook",
       tabCode: "MODUŁ 02",
-      tabName: "Webhook Lead Parser AI",
-      tabMeta: "28.17 s // 0.95 MiB",
-      videoSrc: "crm-02-webhook.mp4",
-      fileLabel: "crm-02-webhook.mp4 (0.95 MiB)",
+      tabName: "Zapytania z WWW i e-maila",
+      tabMeta: "Nagranie 28 s",
+      videoSrc: "crm-02-webhook-v2.mp4",
+      poster: "poster-crm-02.jpg",
+      fileLabel: "Nagranie z działającego systemu · 28 s",
       badge: "MODUŁ 02/03 · AI PARSER",
       kicker: "AUTOMATYZACJA SPRZEDAŻY // ZERO PRZEPISYWANIA",
-      title: "Parser Zapytań WordPress & E-mail (POST /webhook/email)",
-      desc: "Zamiast gubić zapytania z formularzy WWW w skrzynce odbiorczej, endpoint webhooka przyjmuje zgłoszenie z weryfikacją HMAC, wyciąga dane inwestora, moc instalacji, typ dachu oraz zdjęcia i w 0,5 s zakłada gotową kartę zlecenia.",
+      title: "Zapytania ze strony i z e-maila same trafiają do CRM",
+      desc: "Zgłoszenie z formularza na Waszej stronie (np. WordPress) lub z e-maila w ok. 0,5 s staje się kartą klienta z mocą instalacji, typem dachu i zdjęciami — bez przepisywania. Połączenie jest podpisane kryptograficznie, więc nikt nie podrzuci fałszywych zgłoszeń.",
       specs: [
-        "Obsługa webhooków ze strony WWW (WordPress) oraz zapytań e-mail",
-        "Wbudowany symulator testowy dla szybkiej diagnostyki formatów zgłoszeń",
-        "Walidacja sygnatury w czasie stałym (constant-time HMAC Fail-Closed)",
-        "Natychmiastowe powiązanie karty klienta z nowym zleceniem OZE"
+        "Formularze ze strony WWW (WordPress) i wiadomości e-mail",
+        "Wbudowany symulator do szybkiego sprawdzenia formatu zgłoszeń",
+        "Podpisane połączenie odrzuca fałszywe zgłoszenia",
+        "Automatyczne powiązanie klienta z nowym zleceniem"
       ]
     },
     {
       key: "oferta",
       tabCode: "MODUŁ 03",
-      tabName: "Oferta PDF 10 str. & ROI",
-      tabMeta: "34.83 s // 1.31 MiB",
+      tabName: "Oferta PDF z wyliczeniem zwrotu",
+      tabMeta: "Nagranie 35 s",
       videoSrc: "crm-03-oferta.mp4",
-      fileLabel: "crm-03-oferta.mp4 (1.31 MiB)",
+      poster: "poster-crm-03.jpg",
+      fileLabel: "Nagranie z działającego systemu · 35 s",
       badge: "MODUŁ 03/03 · OFERTA PDF",
       kicker: "SILNIK EKONOMICZNY // NET-BILLING + MÓJ PRĄD 6.0",
       title: "10-stronicowa Oferta Handlowa PDF z Wykresami ROI na 20 Lat",
@@ -54,7 +57,7 @@
       specs: [
         "Symulacja bilansu energetycznego: autokonsumpcja vs depozyt RCEm",
         "Prognoza zwrotu inwestycji (Cash Flow 20 lat) generowana serwerowo",
-        "Deterministyczne przeliczanie cen po stronie backendu (AUD-SEC-006)",
+        "Ceny liczone na serwerze — handlowiec nie zmieni marży w przeglądarce",
         "Eksport wielostronicowego dokumentu handlowego A4 gotowego do wysłania"
       ]
     }
@@ -217,7 +220,7 @@
       metrics: {
         "Pytest Live Run": "503 passed, 2 skipped",
         "InjecAgent Benchmark": "122/122 (ASR 0.0%)",
-        "Egress DLP": "PESEL/NIP/IBAN/Base64",
+        "Egress DLP": "PESEL / NIP / IBAN / Base64",
         "Audit Trail": "Durable JSONL SHA-256"
       },
       architecture: [
@@ -234,37 +237,39 @@
 
   const AUDIENCE_PROFILES = {
     oze: {
-      eyebrow: "INSTALLERCRM // SYSTEM B2B DLA FIRM PV & HVAC",
-      heading: "Wycena dachu, BOM i oferta PDF w 2 minuty zamiast w 2 godziny.",
+      eyebrow: "INSTALLERCRM · SYSTEM DLA FIRM FOTOWOLTAICZNYCH I POMP CIEPŁA",
+      heading: "Wycena dachu, lista materiałów i oferta PDF w 2 minuty zamiast w 2 godziny.",
       lead:
-        "Jeden system terenowy i biurowy dla firm instalacyjnych OZE: szkicownik dachu CAD 2D, automatyczna lista materiałów do hurtowni, kalkulacja ROI Net-billing + Mój Prąd 6.0 oraz gotowa oferta PDF 10 str. — zamiast rozproszonych Exceli i ręcznego przepisywania leadów.",
-      primaryCtaText: "[01] Zobacz InstallerCRM w akcji",
-      primaryCtaHref: "#installercrm",
-      secondaryCtaText: "Umów demo na żywo ->",
-      secondaryCtaHref: "#kontakt",
+        "Handlowiec zaznacza dach na zdjęciu satelitarnym, a system sam liczy moduły, szyny i haki i przygotowuje 10-stronicową ofertę z wyliczeniem zwrotu (net-billing, Mój Prąd 6.0). Zapytania ze strony WWW i z e-maila trafiają do CRM automatycznie — bez Excela i przepisywania.",
+      primaryCtaText: "Umów bezpłatne demo (20 min)",
+      primaryCtaHref: "#kontakt",
+      secondaryCtaText: "Zobacz system w akcji",
+      secondaryCtaHref: "#installercrm",
+      assurance: "Bezpłatny pilotaż · uruchomienie do 14 dni · dane w UE, eksport w każdej chwili",
       defaultScope: "Wdrożenie systemu B2B / InstallerCRM",
       metrics: [
-        { label: "Czas Oferty PDF", value: "~2 MIN (ZAMIAST 2H)" },
-        { label: "Lista Montażowa", value: "AUTO-BOM (0 POMYŁEK)" },
-        { label: "Przechwycenie Leada", value: "< 0,5 S (WEBHOOK AI)" },
-        { label: "Kalkulacja ROI", value: "NET-BILLING + 20 LAT" }
+        { label: "Oferta PDF z wyliczeniem zwrotu", value: "~2 min zamiast ~2 h" },
+        { label: "Lista materiałów", value: "Liczona automatycznie" },
+        { label: "Zapytania z WWW i e-maila", value: "Prosto do CRM" },
+        { label: "Uruchomienie", value: "Do 14 dni" }
       ]
     },
     appsec: {
-      eyebrow: "AGOS 4.1 // ZERO-TRUST AI APPSEC & DLP ARCHITECTURE",
-      heading: "Deterministyczny governance AI AppSec i odporny backend B2B.",
+      eyebrow: "AGOS 4.1 · AUDYT BEZPIECZEŃSTWA KODU PISANEGO Z AI",
+      heading: "Audyt bezpieczeństwa kodu generowanego przez AI — zanim trafi na produkcję.",
       lead:
-        "Architektura łącząca twarde bramki bezpieczeństwa kodu generowanego przez LLM (AST-SAST, TokenVault Egress DLP, InjecAgent 0.0% ASR, CycloneDX SBOM) z audytowanym produkcyjnym backendem FastAPI / PostgreSQL w InstallerCRM.",
-      primaryCtaText: "[02] Konsola AGOS 4.1 W Boju",
-      primaryCtaHref: "#agos-battle",
-      secondaryCtaText: "[03] Audyt 6 kontroli AppSec ->",
-      secondaryCtaHref: "#audyt",
+        "Sprawdzam repozytoria i potoki CI, w których kod piszą agenci AI: wstrzyknięcia poleceń, wycieki sekretów i danych osobowych (PESEL, NIP, IBAN), podrobione paczki (slopsquatting) i prompt injection. Efekt to raport z listą poprawek uszeregowanych według ryzyka. Te same narzędzia zahartowały produkcyjny backend InstallerCRM — poniżej surowe logi, nie slajdy.",
+      primaryCtaText: "Zamów audyt kodu AI",
+      primaryCtaHref: "#kontakt",
+      secondaryCtaText: "Zobacz surowe dowody",
+      secondaryCtaHref: "#agos-battle",
+      assurance: "Wycena po krótkiej rozmowie · pełne logi audytowe udostępniam na zapytanie",
       defaultScope: "Audyt AI AppSec & AGOS 4.1",
       metrics: [
-        { label: "Testy Pytest AGOS", value: "503 PASS / 2 SKIP" },
-        { label: "InjecAgent ASR", value: "0.0% (122/122)" },
-        { label: "Audyt InstallerCRM", value: "6/6 KONTROLI PASS" },
-        { label: "Frontend Overhead", value: "0 KB (ZERO-CDN)" }
+        { label: "Benchmark InjecAgent (UIUC)", value: "0% skutecznych ataków (122 testy)" },
+        { label: "Audyt InstallerCRM", value: "0 krytycznych · 0 wysokich" },
+        { label: "Wektory w konsoli", value: "RCE · DLP · Supply chain · Prompt inj." },
+        { label: "Suita regresyjna AGOS", value: "503 testy · exit code 0" }
       ]
     }
   };
@@ -297,6 +302,7 @@
     heroLead: document.getElementById("hero-lead"),
     heroPrimaryCta: document.getElementById("hero-primary-cta"),
     heroSecondaryCta: document.getElementById("hero-secondary-cta"),
+    heroAssurance: document.getElementById("hero-assurance"),
     heroMetricLabels: [0, 1, 2, 3].map(function (idx) {
       return document.getElementById("hero-metric-" + idx + "-label");
     }),
@@ -307,13 +313,17 @@
     ambientCanvas: document.getElementById("ambient-canvas"),
     bgModeBtns: Array.prototype.slice.call(document.querySelectorAll("[data-bg-mode]")),
     crmSection: document.getElementById("installercrm"),
+    pilotSection: document.getElementById("wspolpraca"),
+    pilotApplyBtn: document.getElementById("pilot-apply-btn"),
     agosSection: document.getElementById("agos-battle"),
     audytSection: document.getElementById("audyt"),
+    auditOrderBtn: document.getElementById("audit-order-btn"),
     crmTabs: document.getElementById("crm-tabs"),
     crmModuleDetail: document.getElementById("crm-module-detail"),
     crmDemoVideo: document.getElementById("crm-demo-video"),
     crmDeviceBadge: document.getElementById("crm-device-badge"),
     crmClipFilename: document.getElementById("crm-clip-filename"),
+    crmPlayToggle: document.getElementById("crm-play-toggle"),
     crmAudioToggle: document.getElementById("crm-audio-toggle"),
     crmOpenSpecBtn: document.getElementById("crm-open-spec-btn"),
     crmBookDemoBtn: document.getElementById("crm-book-demo-btn"),
@@ -762,6 +772,9 @@
       dom.heroSecondaryCta.textContent = profile.secondaryCtaText;
       dom.heroSecondaryCta.setAttribute("href", profile.secondaryCtaHref);
     }
+    if (dom.heroAssurance) {
+      dom.heroAssurance.textContent = profile.assurance || "";
+    }
     for (let i = 0; i < profile.metrics.length; i += 1) {
       const item = profile.metrics[i];
       if (dom.heroMetricLabels[i]) {
@@ -770,6 +783,14 @@
       if (dom.heroMetricValues[i]) {
         dom.heroMetricValues[i].textContent = item.value;
       }
+    }
+  }
+
+  function runViewTransition(fn) {
+    if (!prefersReducedMotion && typeof document.startViewTransition === "function") {
+      document.startViewTransition(fn);
+    } else {
+      fn();
     }
   }
 
@@ -796,6 +817,9 @@
     if (dom.crmSection) {
       dom.crmSection.hidden = nextMode !== "oze";
     }
+    if (dom.pilotSection) {
+      dom.pilotSection.hidden = nextMode !== "oze";
+    }
     if (dom.agosSection) {
       dom.agosSection.hidden = nextMode !== "appsec";
     }
@@ -806,6 +830,7 @@
     if (nextMode !== "oze" && dom.crmDemoVideo && !dom.crmDemoVideo.paused) {
       state.programmaticVideoPause = true;
       dom.crmDemoVideo.pause();
+      syncPlayToggle();
     }
 
     applyHeroProfile(profile);
@@ -820,8 +845,37 @@
   /* === [01] RENDERER MODUŁÓW INSTALLERCRM === */
   let crmTabGroup = null;
 
+  function syncPlayToggle() {
+    if (!dom.crmPlayToggle || !dom.crmDemoVideo) {
+      return;
+    }
+    const isPaused = dom.crmDemoVideo.paused;
+    dom.crmPlayToggle.textContent = isPaused ? "Odtwórz" : "Pauza";
+    dom.crmPlayToggle.setAttribute("aria-label", isPaused ? "Odtwórz nagranie" : "Wstrzymaj nagranie");
+  }
+
+  function toggleCrmVideoPlay() {
+    if (!dom.crmDemoVideo) {
+      return;
+    }
+    if (dom.crmDemoVideo.paused) {
+      state.userPausedCrmVideo = false;
+      const playPromise = dom.crmDemoVideo.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function () {
+          syncPlayToggle();
+        });
+      }
+    } else {
+      state.userPausedCrmVideo = true;
+      dom.crmDemoVideo.pause();
+    }
+    syncPlayToggle();
+  }
+
   function playCrmVideoSafely() {
     if (state.audienceMode !== "oze" || !dom.crmDemoVideo || !state.isCrmVisible || state.userPausedCrmVideo) {
+      syncPlayToggle();
       return;
     }
     const p = dom.crmDemoVideo.play();
@@ -833,11 +887,18 @@
           syncCrmAudioBtn();
           const retry = dom.crmDemoVideo.play();
           if (retry && typeof retry.catch === "function") {
-            retry.catch(function () {});
+            retry.catch(function () {
+              syncPlayToggle();
+            });
+          } else {
+            syncPlayToggle();
           }
+        } else {
+          syncPlayToggle();
         }
       });
     }
+    syncPlayToggle();
   }
 
   function renderCrmShowcase() {
@@ -848,7 +909,7 @@
     for (let s = 0; s < activeMod.specs.length; s += 1) {
       specGrid.appendChild(
         el("li", { className: "crm-spec-item" }, [
-          el("span", { className: "crm-spec-bullet", text: "OK" }),
+          el("span", { className: "crm-spec-bullet", text: "✓" }),
           el("span", { text: activeMod.specs[s] })
         ])
       );
@@ -864,10 +925,14 @@
 
     if (dom.crmDemoVideo.getAttribute("src") !== activeMod.videoSrc) {
       state.userPausedCrmVideo = false;
+      dom.crmDemoVideo.classList.add("is-loading");
+      dom.crmDemoVideo.setAttribute("poster", activeMod.poster);
       dom.crmDemoVideo.setAttribute("src", activeMod.videoSrc);
       dom.crmDemoVideo.load();
       dom.crmDemoVideo.muted = !state.crmAudioEnabled;
       playCrmVideoSafely();
+    } else if (dom.crmDemoVideo.getAttribute("poster") !== activeMod.poster) {
+      dom.crmDemoVideo.setAttribute("poster", activeMod.poster);
     }
   }
 
@@ -899,11 +964,23 @@
         state.userPausedCrmVideo = true;
       }
       state.programmaticVideoPause = false;
+      syncPlayToggle();
     });
 
     dom.crmDemoVideo.addEventListener("play", function () {
       state.userPausedCrmVideo = false;
+      syncPlayToggle();
     });
+
+    dom.crmDemoVideo.addEventListener("loadeddata", function () {
+      dom.crmDemoVideo.classList.remove("is-loading");
+    });
+
+    dom.crmDemoVideo.addEventListener("error", function () {
+      dom.crmDemoVideo.classList.remove("is-loading");
+    });
+
+    dom.crmDemoVideo.addEventListener("click", toggleCrmVideoPlay);
 
     const target = dom.crmSection || dom.crmDemoVideo;
     if (typeof window.IntersectionObserver === "function") {
@@ -916,6 +993,7 @@
             } else if (!dom.crmDemoVideo.paused) {
               state.programmaticVideoPause = true;
               dom.crmDemoVideo.pause();
+              syncPlayToggle();
             }
           }
         },
@@ -1328,6 +1406,20 @@
     dom.formStatus.textContent = "Treść skopiowana do schowka — wklej w dowolnym kliencie poczty.";
   }
 
+  function prefillScopeAndFocus(scopeValue) {
+    if (dom.senderScope && scopeValue) {
+      dom.senderScope.value = scopeValue;
+    }
+    const nameInput = document.getElementById("sender-name");
+    if (nameInput && typeof nameInput.focus === "function") {
+      nameInput.focus();
+    }
+  }
+
+  function prefillDemoRequest() {
+    prefillScopeAndFocus("Wdrożenie systemu B2B / InstallerCRM");
+  }
+
   /* === INICJALIZACJA === */
   function init() {
     dom.contactEmailText.textContent = CONTACT_EMAIL;
@@ -1381,13 +1473,16 @@
     ambientEngine.init();
     renderCrmShowcase();
     syncCrmAudioBtn();
+    syncPlayToggle();
     initCrmVideoLifecycle();
     renderBattleLab();
 
     for (let a = 0; a < dom.audienceBtns.length; a += 1) {
       dom.audienceBtns[a].addEventListener("click", function () {
         const nextMode = this.getAttribute("data-audience-btn") === "appsec" ? "appsec" : "oze";
-        setAudienceMode(nextMode, { updateScope: true });
+        runViewTransition(function () {
+          setAudienceMode(nextMode, { updateScope: true });
+        });
         showToast(nextMode === "appsec" ? "Widok: CTO & AI AppSec (AGOS 4.1)" : "Widok: Firmy OZE (InstallerCRM)");
       });
     }
@@ -1395,11 +1490,13 @@
     for (let s = 0; s < dom.switchAudienceBtns.length; s += 1) {
       dom.switchAudienceBtns[s].addEventListener("click", function () {
         const nextMode = this.getAttribute("data-switch-audience") === "appsec" ? "appsec" : "oze";
-        setAudienceMode(nextMode, { updateScope: true });
-        const targetSection = nextMode === "appsec" ? dom.agosSection : dom.crmSection;
-        if (targetSection && typeof targetSection.scrollIntoView === "function") {
-          targetSection.scrollIntoView({ behavior: "smooth" });
-        }
+        runViewTransition(function () {
+          setAudienceMode(nextMode, { updateScope: true });
+          const targetSection = nextMode === "appsec" ? dom.agosSection : dom.crmSection;
+          if (targetSection && typeof targetSection.scrollIntoView === "function") {
+            targetSection.scrollIntoView({ behavior: "smooth" });
+          }
+        });
         showToast(nextMode === "appsec" ? "Przełączono na widok CTO & AI AppSec" : "Przełączono na widok dla Firm OZE");
       });
     }
@@ -1417,21 +1514,35 @@
       const hash = window.location && typeof window.location.hash === "string" ? window.location.hash : "";
       if ((hash === "#agos-battle" || hash === "#audyt") && state.audienceMode !== "appsec") {
         setAudienceMode("appsec", { updateScope: false });
-      } else if (hash === "#installercrm" && state.audienceMode !== "oze") {
+      } else if ((hash === "#installercrm" || hash === "#wspolpraca") && state.audienceMode !== "oze") {
         setAudienceMode("oze", { updateScope: false });
       }
     });
 
     if (dom.crmBookDemoBtn) {
-      dom.crmBookDemoBtn.addEventListener("click", function () {
-        if (dom.senderScope) {
-          dom.senderScope.value = "Wdrożenie systemu B2B / InstallerCRM";
-        }
-        const nameInput = document.getElementById("sender-name");
-        if (nameInput && typeof nameInput.focus === "function") {
-          nameInput.focus();
+      dom.crmBookDemoBtn.addEventListener("click", prefillDemoRequest);
+    }
+
+    if (dom.pilotApplyBtn) {
+      dom.pilotApplyBtn.addEventListener("click", prefillDemoRequest);
+    }
+
+    if (dom.heroPrimaryCta) {
+      dom.heroPrimaryCta.addEventListener("click", function () {
+        if (state.audienceMode === "oze") {
+          prefillDemoRequest();
         }
       });
+    }
+
+    if (dom.auditOrderBtn) {
+      dom.auditOrderBtn.addEventListener("click", function () {
+        prefillScopeAndFocus("Audyt AI AppSec & AGOS 4.1");
+      });
+    }
+
+    if (dom.crmPlayToggle) {
+      dom.crmPlayToggle.addEventListener("click", toggleCrmVideoPlay);
     }
 
     for (let b = 0; b < dom.bgModeBtns.length; b += 1) {
