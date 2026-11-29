@@ -963,3 +963,22 @@ test("Happy Path & Edge Case: View Transitions run when supported and skip when 
   assert.equal(reduced.vtCalls.length, 0);
   assert.equal(reduced.elements.body.getAttribute("data-audience"), "appsec");
 });
+
+test("Repository documentation (README.md & MIT LICENSE) exists and adheres to Zero-DLP", () => {
+  const readmePath = path.join(ROOT_DIR, "README.md");
+  const licensePath = path.join(ROOT_DIR, "LICENSE");
+
+  assert.equal(fs.existsSync(readmePath), true, "README.md must exist");
+  assert.equal(fs.existsSync(licensePath), true, "LICENSE must exist");
+
+  const readme = readWorkspaceFile("README.md");
+  const license = readWorkspaceFile("LICENSE");
+
+  assert.match(readme, /kowalenkotech\.pl/);
+  assert.match(readme, /functions\/api\/contact\.js/);
+  assert.match(readme, /node --test/);
+  assert.doesNotMatch(readme, /\bre_[A-Za-z0-9_]{16,}\b/);
+  assert.doesNotMatch(readme, /onrender\.com/i);
+  assert.match(license, /MIT License/);
+  assert.match(license, /Andrzej Kowalczyk/);
+});
