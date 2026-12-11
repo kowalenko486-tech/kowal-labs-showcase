@@ -91,7 +91,7 @@ test("Edge Cases: honeypot triggers silent 200 without calling Resend; oversized
         body: {
           name: "Spam Bot",
           email: "bot@spam.invalid",
-          scope: "Audyt AI AppSec & AGOS 4.1",
+          scope: "Pilotaż InstallerCRM (3 miejsca)",
           message: "Buy cheap clicks now right here!",
           hp_website: "https://spam.invalid"
         }

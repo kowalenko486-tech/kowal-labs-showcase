@@ -9,7 +9,7 @@ const DEFAULT_FROM_EMAIL = "Kowal Labs <onboarding@resend.dev>";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const ALLOWED_SCOPES = new Set([
   "Wdrożenie systemu B2B / InstallerCRM",
-  "Audyt AI AppSec & AGOS 4.1",
+  "Pilotaż InstallerCRM (3 miejsca)",
   "Automatyzacja procesów / Dedykowany system"
 ]);
 const ALLOWED_AUDIENCES = new Set(["oze", "appsec"]);

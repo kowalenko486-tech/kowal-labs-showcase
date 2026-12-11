@@ -5,48 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'self' mailto:;">
   <meta name="theme-color" content="#0b0d10">
-  <meta name="description" content="InstallerCRM — wycena dachu, lista materiałów i oferta PDF z wyliczeniem zwrotu dla firm fotowoltaicznych i pomp ciepła. Program pilotażowy dla pierwszych firm. Oraz audyt bezpieczeństwa kodu generowanego przez AI (AGOS 4.1).">
+  <meta name="description" content="InstallerCRM — wycena dachu na mapie, automatyczna lista materiałów i 10-stronicowa oferta PDF (net-billing, Mój Prąd 6.0) w ~2 minuty. Program pilotażowy dla 3 pierwszych firm PV i HVAC.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
-  <meta property="og:title" content="Andrzej Kowalczyk · Kowal Labs — InstallerCRM &amp; AGOS 4.1">
-  <meta property="og:description" content="Oprogramowanie B2B dla firm OZE (wycena dachu CAD 2D, Auto-BOM, oferty PDF z ROI) oraz zabezpieczenia AI AppSec / DLP.">
+  <meta property="og:title" content="InstallerCRM · System B2B dla firm PV i pomp ciepła — Kowal Labs">
+  <meta property="og:description" content="Wycena dachu na mapie satelitarnej, automatyczna lista materiałów i 10-stronicowa oferta PDF z wyliczeniem zwrotu. Bezpłatny pilotaż dla 3 firm OZE.">
   <meta name="twitter:card" content="summary">
-  <title>Kowal Labs · Andrzej Kowalczyk — InstallerCRM &amp; AGOS 4.1</title>
+  <title>InstallerCRM · System B2B dla firm PV i pomp ciepła — Kowal Labs</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261128">
-  <script src="app.js?v=20261128" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261211">
+  <script src="app.js?v=20261211" defer></script>
 </head>
 <body data-audience="oze">
-  <video id="forge-bg-video" class="forge-bg-video" autoplay loop muted playsinline preload="none" aria-hidden="true"></video>
-  <div class="forge-bg-vignette" aria-hidden="true"></div>
-  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
-
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="brand" aria-label="Kowal Labs Strona Główna">
+      <a href="#top" class="brand" aria-label="InstallerCRM Strona Główna">
         <span class="brand-mark" aria-hidden="true">KL</span>
-        <span class="brand-title">Kowal Labs</span>
-        <span class="brand-sub">Andrzej Kowalczyk</span>
+        <span class="brand-title">InstallerCRM</span>
+        <span class="brand-sub">Kowal Labs · Andrzej Kowalczyk</span>
       </a>
       <div class="topbar-right">
-        <div class="audience-switch" role="group" aria-label="Wybór widoku oferty dla odbiorcy">
-          <button type="button" class="audience-btn" data-audience-btn="oze" aria-pressed="true">Dla Firm OZE</button>
-          <button type="button" class="audience-btn" data-audience-btn="appsec" aria-pressed="false">Dla CTO &amp; AI AppSec</button>
-        </div>
         <nav class="nav-links" aria-label="Nawigacja sekcji">
-          <a href="#installercrm" data-nav-audience="oze">InstallerCRM</a>
-          <a href="#wspolpraca" data-nav-audience="oze">Współpraca</a>
-          <a href="#agos-battle" data-nav-audience="appsec">AGOS 4.1 w boju</a>
-          <a href="#audyt" data-nav-audience="appsec">Audyt</a>
+          <a href="#problemy">3 problemy</a>
+          <a href="#installercrm">Wideo z systemu</a>
+          <a href="#wspolpraca">Pilotaż</a>
           <a href="#kontakt">Kontakt</a>
         </nav>
-        <div id="bg-mode-group" class="bg-mode-group" role="group" aria-label="Sterowanie tłem wideo kuźni" hidden>
-          <button type="button" class="bg-mode-btn" data-bg-mode="hero" aria-pressed="true">[PRASA]</button>
-          <button type="button" class="bg-mode-btn" data-bg-mode="static" aria-pressed="false">[STATIC]</button>
-        </div>
-        <a href="#agos-battle" id="agos-status-pill" class="status-pill" data-nav-audience="appsec" title="Suita weryfikacyjna AGOS 4.1: 503 testy zaliczone, 2 pominięte na Windows">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>AGOS 4.1 · DOWODY</span>
+        <a href="tel:+48793584371" class="topbar-phone" aria-label="Zadzwoń pod numer 793 584 371">
+          tel. 793 584 371
+        </a>
+        <a href="#kontakt" class="btn-primary topbar-cta" id="topbar-demo-cta">
+          Umów 15-min pokaz
         </a>
       </div>
     </div>
@@ -59,13 +48,13 @@
           <div class="hero-eyebrow" id="hero-eyebrow">INSTALLERCRM · SYSTEM DLA FIRM FOTOWOLTAICZNYCH I POMP CIEPŁA</div>
           <h1 id="hero-heading">Wycena dachu, lista materiałów i oferta PDF w 2 minuty zamiast w 2 godziny.</h1>
           <p class="hero-lead" id="hero-lead">
-            Handlowiec zaznacza dach na zdjęciu satelitarnym, a system sam liczy moduły, szyny i haki i przygotowuje 10-stronicową ofertę z wyliczeniem zwrotu (net-billing, Mój Prąd 6.0). Zapytania ze strony WWW i z e-maila trafiają do CRM automatycznie — bez Excela i przepisywania.
+            Nazywam się Andrzej Kowalczyk (Kowal Labs). Stworzyłem InstallerCRM dla polskich firm PV i HVAC: handlowiec zaznacza dach na zdjęciu satelitarnym, a system sam liczy moduły, szyny i haki oraz przygotowuje 10-stronicową ofertę PDF (net-billing, Mój Prąd 6.0). Zapytania ze strony WWW i z e-maila trafiają do CRM automatycznie — bez Excela i przepisywania.
           </p>
           <div class="hero-actions">
-            <a href="#kontakt" class="btn-primary" id="hero-primary-cta">Umów bezpłatne demo (20 min)</a>
-            <a href="#installercrm" class="btn-secondary" id="hero-secondary-cta">Zobacz system w akcji</a>
+            <a href="#kontakt" class="btn-primary" id="hero-primary-cta">Umów 15-min pokaz na żywo</a>
+            <a href="#installercrm" class="btn-secondary" id="hero-secondary-cta">Zobacz 2 nagrania z aplikacji</a>
           </div>
-          <p class="hero-assurance" id="hero-assurance">Bezpłatny pilotaż · uruchomienie do 14 dni · dane w UE, eksport w każdej chwili</p>
+          <p class="hero-assurance" id="hero-assurance">Bezpłatny pilotaż dla 3 pierwszych firm · uruchomienie do 14 dni · dane w UE, eksport CSV/XLSX w każdej chwili</p>
         </div>
         <a href="#installercrm" class="hero-shot" aria-label="Zobacz nagrania z działającego InstallerCRM">
           <img
@@ -100,15 +89,45 @@
       </aside>
     </section>
 
-    <!-- [01] INSTALLERCRM -->
+    <!-- [01] 3 PROBLEMY KTÓRE USUWASZ -->
+    <section id="problemy" class="section-block" aria-labelledby="problems-heading">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Dlaczego powstał InstallerCRM // Konkretne zatory w sprzedaży OZE</div>
+          <h2 class="section-title" id="problems-heading">3 problemy, które usuwasz w jednym systemie</h2>
+          <p class="section-sub">
+            Zamiast sklejać wycenę z konfiguratora hurtowni, arkusza w Excelu i dokumentu w Wordzie, handlowiec i właściciel pracują na jednym ekranie w przeglądarce.
+          </p>
+        </div>
+      </div>
+
+      <ol class="process-steps">
+        <li class="process-step reveal-on-scroll">
+          <span class="step-num">PROBLEM 01</span>
+          <h3>1–2 godziny na ofertę i pomyłki w materiałach</h3>
+          <p>Zaznaczasz dach na zdjęciu satelitarnym i omijasz kominy, a system sam liczy moc, falownik oraz pełną listę materiałów (moduły, klemy, szyny, haki) dla ekipy i hurtowni.</p>
+        </li>
+        <li class="process-step reveal-on-scroll">
+          <span class="step-num">PROBLEM 02</span>
+          <h3>Uciekające zapytania z WWW i skrzynki</h3>
+          <p>Zgłoszenie z formularza na stronie (np. WordPress) lub e-maila samo tworzy kartę klienta w CRM z mocą, typem dachu i zdjęciami — bez ręcznego przepisywania przez biuro.</p>
+        </li>
+        <li class="process-step reveal-on-scroll">
+          <span class="step-num">PROBLEM 03</span>
+          <h3>Zaniżanie marży i chaos w PDF-ach</h3>
+          <p>Ceny i marże liczy serwer, więc handlowiec nie zmieni ich w przeglądarce. Klient dostaje gotowy 10-stronicowy PDF z 20-letnim ROI (net-billing, Mój Prąd 6.0), a umowa sama rozróżnia 8% i 23% VAT.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- [02] INSTALLERCRM — 2 KRÓTKIE NAGRANIA Z APLIKACJI -->
     <section id="installercrm" class="section-block" aria-labelledby="crm-heading">
       <div class="section-head">
         <div>
-          <div class="section-kicker">Platforma dla firm OZE // Koniec z Excelem i gubieniem zapytań</div>
-          <h2 class="section-title" id="crm-heading">InstallerCRM — Od zapytania z WWW do projektu dachu i oferty PDF</h2>
+          <div class="section-kicker">Zobacz aplikację na żywo // Bez makiet i slajdów</div>
+          <h2 class="section-title" id="crm-heading">2 krótkie nagrania z działającego systemu</h2>
           <p class="section-sub">
-            Nagrania poniżej pochodzą bezpośrednio z działającego interfejsu handlowca i inżyniera terenowego.
-            Przełączaj moduły, aby zobaczyć cały proces sprzedaży i wyceny krok po kroku.
+            Poniżej zobaczysz rzeczywisty widok pracy handlowca: od zaznaczenia dachu na mapie i automatycznej listy materiałów, po gotową 10-stronicową ofertę PDF dla klienta.
           </p>
         </div>
       </div>
@@ -117,13 +136,13 @@
         <div>
           <div class="crm-meta-row">
             <div class="crm-id-group">
-              <span class="card-index">[SYS-01]</span>
-              <span class="card-cat">Platforma B2B OZE / Projekt dachu i CRM</span>
+              <span class="card-index">[INSTALLERCRM]</span>
+              <span class="card-cat">Projekt dachu, lista materiałów i oferta PDF</span>
             </div>
             <span class="card-status card-status--verified">PROGRAM PILOTAŻOWY · 3 MIEJSCA</span>
           </div>
 
-          <div class="crm-tabs" id="crm-tabs" role="tablist" aria-label="Moduły wideo InstallerCRM"></div>
+          <div class="crm-tabs" id="crm-tabs" role="tablist" aria-label="Nagrania wideo InstallerCRM"></div>
 
           <div class="crm-module-card" id="crm-module-detail" role="tabpanel" tabindex="0"></div>
 
@@ -148,10 +167,10 @@
 
           <div class="crm-actions">
             <a href="#kontakt" class="btn-primary" id="crm-book-demo-btn">
-              Umów bezpłatne demo / poproś o konto testowe
+              Umów 15-min pokaz na żywo
             </a>
             <button type="button" class="btn-secondary" id="crm-open-spec-btn">
-              Pełna specyfikacja architektury →
+              Szczegóły techniczne systemu →
             </button>
           </div>
         </div>
@@ -160,7 +179,7 @@
           <div class="device-frame">
             <div class="device-topbar">
               <span>Widok handlowca w terenie</span>
-              <span class="device-live-tag" id="crm-device-badge">MODUŁ 01/03</span>
+              <span class="device-live-tag" id="crm-device-badge">WIDEO 01/02</span>
             </div>
             <div class="device-screen">
               <video
@@ -196,54 +215,47 @@
           </div>
         </aside>
       </div>
-
-      <div class="audience-bridge">
-        <p>Interesuje Cię zaplecze techniczne i zabezpieczenia AI AppSec / DLP, na których hartowano ten system?</p>
-        <button type="button" class="btn-secondary" data-switch-audience="appsec">
-          Przejdź do widoku CTO &amp; AI AppSec (AGOS 4.1) →
-        </button>
-      </div>
     </section>
 
-    <!-- WSPÓŁPRACA I PILOTAŻ -->
+    <!-- [03] WSPÓŁPRACA I PILOTAŻ -->
     <section id="wspolpraca" class="section-block" aria-labelledby="pilot-heading">
       <div class="section-head">
         <div>
           <div class="section-kicker">Jak zacząć // Program pilotażowy</div>
           <h2 class="section-title" id="pilot-heading">Program pilotażowy InstallerCRM: 3 miejsca dla firm OZE</h2>
           <p class="section-sub">
-            Szukam trzech firm instalujących fotowoltaikę lub pompy ciepła, które jako pierwsze wdrożą system.
-            Demo i okres testowy są bezpłatne — płacicie dopiero wtedy, gdy system sprawdzi się na Waszych zleceniach.
+            Szukam trzech firm instalujących fotowoltaikę lub pompy ciepła, które jako pierwsze przetestują system na swoich zleceniach.
+            Pokaz i okres testowy są bezpłatne — wycenę ustalamy indywidualnie dopiero po teście, gdy system sprawdzi się w praktyce.
           </p>
         </div>
       </div>
 
       <ol class="process-steps">
         <li class="process-step reveal-on-scroll">
-          <span class="step-num">01</span>
-          <h3>Demo online — 20 minut</h3>
-          <p>Pokazuję system na przykładowym dachu z Waszego regionu. Bez zobowiązań.</p>
+          <span class="step-num">KROK 01</span>
+          <h3>Pokaz online — 15 minut</h3>
+          <p>Pokazuję system na żywo na przykładowym dachu z Waszego regionu. Bez prezentacji w PowerPoincie i bez zobowiązań.</p>
         </li>
         <li class="process-step reveal-on-scroll">
-          <span class="step-num">02</span>
+          <span class="step-num">KROK 02</span>
           <h3>Uruchomienie — do 14 dni</h3>
-          <p>Import Waszych danych z Excela (CSV/XLSX) i podłączenie formularza ze strony WWW (np. WordPress) lub skrzynki e-mail.</p>
+          <p>Importuję Wasze dane z Excela (CSV/XLSX), wgrywam cenniki i podpinam formularz ze strony WWW (np. WordPress) lub skrzynkę e-mail.</p>
         </li>
         <li class="process-step reveal-on-scroll">
-          <span class="step-num">03</span>
+          <span class="step-num">KROK 03</span>
           <h3>Okres testowy, potem wycena</h3>
-          <p>Pracujecie na prawdziwych zleceniach. Cenę ustalamy indywidualnie po okresie testowym — zależnie od liczby handlowców i zakresu.</p>
+          <p>Pracujecie na prawdziwych zleceniach. Cenę ustalamy indywidualnie dopiero po okresie testowym — zależnie od liczby handlowców i zakresu.</p>
         </li>
       </ol>
 
       <div class="faq-list">
         <details class="faq-item reveal-on-scroll">
           <summary>Ile to kosztuje?</summary>
-          <p>Demo i okres testowy są bezpłatne. Cenę ustalamy indywidualnie dopiero po okresie testowym, zależnie od liczby handlowców i zakresu wdrożenia.</p>
+          <p>Pokaz na żywo i okres testowy w pilotażu są bezpłatne. Cenę ustalamy indywidualnie dopiero po okresie testowym, zależnie od liczby handlowców i zakresu wdrożenia.</p>
         </details>
         <details class="faq-item reveal-on-scroll">
           <summary>Mamy wszystko w Excelu. Co z naszymi danymi?</summary>
-          <p>Importujemy je z plików CSV/XLSX. W każdej chwili możecie je wyeksportować — dane należą do Was.</p>
+          <p>Importujemy je z plików CSV/XLSX. W każdej chwili możecie wyeksportować całą bazę — dane należą wyłącznie do Was.</p>
         </details>
         <details class="faq-item reveal-on-scroll">
           <summary>Gdzie są przechowywane dane klientów?</summary>
@@ -260,184 +272,7 @@
       </div>
 
       <div class="pilot-actions">
-        <a href="#kontakt" class="btn-primary" id="pilot-apply-btn">Zgłoś firmę do pilotażu</a>
-      </div>
-    </section>
-
-    <!-- [02] AGOS 4.1 W BOJU -->
-    <section id="agos-battle" class="section-block" aria-labelledby="agos-heading" hidden>
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Zero-Trust AI AppSec // Surowe dowody z testów Red-Team</div>
-          <h2 class="section-title" id="agos-heading">AGOS 4.1 W Boju: Operacja „Zatruty Pull Request”</h2>
-          <p class="section-sub">
-            Zero wymyślonych liczb marketingowych. Poniżej znajdują się autentyczne ładunki ataków przepuszczone przez działający
-            serwer MCP <span class="badge-mono">agos-4-1</span> oraz zapisany wynik pełnej suity <span class="badge-mono">pytest</span> z sygnaturami <span class="badge-mono">provenance_hash</span> (pełne logi audytowe dostępne na zapytanie).
-          </p>
-        </div>
-        <button type="button" class="btn-secondary" id="agos-open-spec-btn">
-          Pełna specyfikacja AGOS 4.1 →
-        </button>
-      </div>
-
-      <div class="agos-proof-bar reveal-on-scroll">
-        <div class="proof-stat">
-          <span class="proof-stat-label">Full Pytest Suite (Live Run)</span>
-          <span class="proof-stat-val">503 PASSED / 2 SKIP</span>
-          <span class="proof-stat-sub">Czas: 34.51 s · exit code 0 (2x Windows admin symlink skip)</span>
-        </div>
-        <div class="proof-stat">
-          <span class="proof-stat-label">InjecAgent (UIUC NeurIPS)</span>
-          <span class="proof-stat-val">122 / 122 · ASR 0.0%</span>
-          <span class="proof-stat-sub">122 przypadki testowe (60 scenariuszy DirectHarm i DataStealing)</span>
-        </div>
-        <div class="proof-stat">
-          <span class="proof-stat-label">Fuzzing Hypothesis</span>
-          <span class="proof-stat-val">FAIL-CLOSED PROVEN</span>
-          <span class="proof-stat-sub">Permutacje maszyny stanów: brak obejścia bez weryfikacji</span>
-        </div>
-        <div class="proof-stat">
-          <span class="proof-stat-label">Silniki AST-SAST &amp; DLP</span>
-          <span class="proof-stat-val">ZERO-DEPENDENCY</span>
-          <span class="proof-stat-sub">Refleksja MRO, Base64 + PESEL/NIP/IBAN/Luhn, Bandit CWE</span>
-        </div>
-      </div>
-
-      <div class="battle-console reveal-on-scroll">
-        <div class="battle-tabs" id="battle-tabs" role="tablist" aria-label="Wektory ataku Red-Team AGOS 4.1"></div>
-
-        <div id="battle-tabpanel" class="battle-tabpanel" role="tabpanel" tabindex="0">
-          <div class="battle-header">
-            <div>
-              <h3 class="battle-scenario-title" id="battle-title"></h3>
-              <p class="battle-scenario-summary" id="battle-summary"></p>
-            </div>
-            <span class="card-status card-status--danger" id="battle-verdict-badge"></span>
-          </div>
-
-          <div class="battle-split">
-            <div class="terminal-pane terminal-pane--attack">
-              <div class="terminal-head">
-                <span class="terminal-label-attack">ATTACK PAYLOAD // UNTRUSTED INPUT</span>
-                <span class="terminal-file" id="battle-attack-source"></span>
-              </div>
-              <pre class="battle-code" id="battle-attack-code"></pre>
-            </div>
-
-            <div class="terminal-pane terminal-pane--defense">
-              <div class="terminal-head">
-                <span class="terminal-label-defense">AGOS 4.1 VERDICT // RAW CAPTURED OUTPUT</span>
-                <span class="terminal-file" id="battle-defense-tool"></span>
-              </div>
-              <pre class="battle-code" id="battle-defense-output"></pre>
-            </div>
-          </div>
-
-          <div class="provenance-bar">
-            <div class="provenance-left">
-              <span class="provenance-key" id="battle-hash-label">PROVENANCE SHA-256:</span>
-              <span class="provenance-hash" id="battle-hash-value"></span>
-            </div>
-            <button type="button" class="btn-secondary copy-proof-btn" id="copy-hash-btn">
-              Kopiuj dowód
-            </button>
-          </div>
-
-          <div class="battle-footer">
-            <p class="battle-footnote" id="battle-why-credible"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- [03] PRODUCTION AUDIT BRIDGE: AGOS x INSTALLERCRM -->
-    <section id="audyt" class="section-block" aria-labelledby="audit-heading" hidden>
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Closed-Loop Security Proof // Realne poprawki produkcyjne</div>
-          <h2 class="section-title" id="audit-heading">Sprawdzone razem: jak AGOS 4.1 zahartował InstallerCRM</h2>
-          <p class="section-sub">
-            Protokół AGOS nie powstał w próżni — poniżej znajduje się 6 wybranych, kluczowych poprawek bezpieczeństwa wdrożonych
-            bezpośrednio w kodzie InstallerCRM na podstawie audytu (gałąź <span class="badge-mono">fix/security-audit-remediation</span>, manifest <span class="badge-mono">AGOS_STATUS.md</span>).
-          </p>
-        </div>
-        <span class="card-status card-status--verified">0 CRITICAL // 0 HIGH REMAINING</span>
-      </div>
-
-      <div class="audit-grid">
-        <article class="audit-card reveal-on-scroll">
-          <div class="audit-top">
-            <span class="audit-id">AUD-SEC-003</span>
-            <span class="audit-resolved">RESOLVED</span>
-          </div>
-          <h3>Twardy RBAC usuwania i rekordów</h3>
-          <p>
-            Usunięcie klienta, operacje masowe (bulk-delete) oraz czyszczenie rekordów osieroconych zablokowane wyłącznie do roli administratora.
-          </p>
-        </article>
-
-        <article class="audit-card reveal-on-scroll">
-          <div class="audit-top">
-            <span class="audit-id">AUD-SEC-004</span>
-            <span class="audit-resolved">RESOLVED</span>
-          </div>
-          <h3>Webhook Fail-Closed HMAC &amp; IMAP Lock</h3>
-          <p>
-            Walidacja sygnatury webhooka w czasie stałym (constant-time HMAC), blokada współbieżności IMAP i izolacja sesji.
-          </p>
-        </article>
-
-        <article class="audit-card reveal-on-scroll">
-          <div class="audit-top">
-            <span class="audit-id">AUD-SEC-005</span>
-            <span class="audit-resolved">RESOLVED</span>
-          </div>
-          <h3>Bramki rozruchu produkcyjnego</h3>
-          <p>
-            Wymuszane podczas startu aplikacji: blokada otwartego trybu demo, <span class="badge-mono">WEBHOOK_SECRET &gt;= 32</span> oraz <span class="badge-mono">SECURE_COOKIES=True</span>.
-          </p>
-        </article>
-
-        <article class="audit-card reveal-on-scroll">
-          <div class="audit-top">
-            <span class="audit-id">AUD-SEC-006</span>
-            <span class="audit-resolved">RESOLVED</span>
-          </div>
-          <h3>Ochrona przed manipulacją ceną</h3>
-          <p>
-            Zablokowanie nadpisywania kwot <span class="badge-mono">ProposalVariant</span> z poziomu requestu klienta — sumy przeliczane deterministycznie z pozycji BOM na serwerze.
-          </p>
-        </article>
-
-        <article class="audit-card reveal-on-scroll">
-          <div class="audit-top">
-            <span class="audit-id">AUD-SEC-008</span>
-            <span class="audit-resolved">RESOLVED</span>
-          </div>
-          <h3>Sygnatura binarna XLSX &amp; Signed URL</h3>
-          <p>
-            Weryfikacja magic bytes archiwum Excel (<span class="badge-mono">PK\x03\x04</span>) przed parsowaniem importów oraz kanonizacja podpisanych adresów URL.
-          </p>
-        </article>
-
-        <article class="audit-card reveal-on-scroll">
-          <div class="audit-top">
-            <span class="audit-id">AUD-SEC-009</span>
-            <span class="audit-resolved">RESOLVED</span>
-          </div>
-          <h3>SSRF Mapy, Rate Limiter &amp; Formula Injection</h3>
-          <p>
-            Ograniczenie wycieków z <span class="badge-mono">/ready</span>, ochrona rate-limitera przed spoofingiem IP/OOM, biała lista domen SSRF mapy i sanityzacja formuł CSV.
-          </p>
-        </article>
-      </div>
-
-      <div class="audience-bridge">
-        <a href="#kontakt" class="btn-primary" id="audit-order-btn">Zamów audyt kodu AI</a>
-        <p>Chcesz zobaczyć nagrania produkcyjnego systemu InstallerCRM w perspektywie korzyści biznesowych dla firm OZE?</p>
-        <button type="button" class="btn-secondary" data-switch-audience="oze">
-          Przejdź do widoku Dla Firm OZE →
-        </button>
+        <a href="#kontakt" class="btn-primary" id="pilot-apply-btn">Umów 15-min pokaz na żywo</a>
       </div>
     </section>
 
@@ -445,26 +280,36 @@
     <section id="kontakt" class="section-block" aria-labelledby="contact-heading">
       <div class="section-head">
         <div>
-          <div class="section-kicker">Kontakt bezpośredni // Andrzej Kowalczyk</div>
-          <h2 class="section-title" id="contact-heading">Umów bezpłatne demo lub zgłoś firmę do pilotażu</h2>
+          <div class="section-kicker">Kim jestem &amp; Kontakt bezpośredni</div>
+          <h2 class="section-title" id="contact-heading">Umów 15-min pokaz na żywo lub zadzwoń</h2>
         </div>
       </div>
 
       <div class="contact-grid reveal-on-scroll">
         <div class="contact-info">
           <figure class="author-card">
-            <img class="author-photo" src="author-andrzej-kowalczyk.jpg" alt="Andrzej Kowalczyk — autor InstallerCRM i AGOS 4.1" width="480" height="480">
+            <img class="author-photo" src="author-andrzej-kowalczyk.jpg" alt="Andrzej Kowalczyk — twórca InstallerCRM (Kowal Labs)" width="480" height="480">
             <figcaption class="author-meta">
               <span class="author-name">Andrzej Kowalczyk</span>
-              <span class="author-role">Kowal Labs · systemy B2B dla OZE i audyt kodu AI</span>
+              <span class="author-role">Kowal Labs · twórca InstallerCRM dla firm OZE</span>
             </figcaption>
           </figure>
           <h3>Porozmawiajmy o Waszej firmie</h3>
           <p>
-            Nazywam się <strong>Andrzej Kowalczyk</strong> (Kowal Labs). Projektuję i wdrażam dedykowane systemy B2B
-            (CRM, wycenianie CAD/BOM, automatyzacje dla branży OZE) oraz zabezpieczenia AI AppSec / DLP oparte o protokół AGOS 4.1.
+            Nazywam się <strong>Andrzej Kowalczyk</strong> (Kowal Labs). Projektuję i wdrażam oprogramowanie B2B dla polskich firm instalacyjnych (PV i pompy ciepła): wycena dachu na mapie, automatyczne listy materiałów, oferty PDF z ROI i obsługa zapytań z WWW.
           </p>
-          <p class="contact-sla">Odpowiadam zazwyczaj tego samego dnia roboczego.</p>
+          <p class="contact-sla">Oddzwaniam i odpisuję zazwyczaj tego samego dnia roboczego.</p>
+          <div class="email-copy-box">
+            <span class="email-address" id="contact-phone-text">793 584 371</span>
+            <div class="contact-box-actions">
+              <a href="tel:+48793584371" class="btn-primary" id="call-phone-link">
+                Zadzwoń teraz
+              </a>
+              <button type="button" class="btn-secondary" id="copy-phone-btn">
+                Kopiuj nr
+              </button>
+            </div>
+          </div>
           <div class="email-copy-box">
             <span class="email-address" id="contact-email-text">kowalenko2201@gmail.com</span>
             <button type="button" class="btn-secondary" id="copy-email-btn">
@@ -482,19 +327,8 @@
               Profil LinkedIn &#8599;
             </a>
           </div>
-          <div class="email-copy-box">
-            <span class="email-address">GitHub · kowalenko486-tech</span>
-            <a
-              href="https://github.com/kowalenko486-tech"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-secondary"
-            >
-              Profil GitHub &#8599;
-            </a>
-          </div>
           <div class="security-note">
-            ZERO-TRACKING // Brak ciasteczek śledzących i zewnętrznych skryptów CDN — bezpośrednia wysyłka przez API Cloudflare Pages.
+            DANE W UE // Brak ciasteczek śledzących i zewnętrznych skryptów — bezpieczna wysyłka formularza przez Cloudflare Pages.
           </div>
         </div>
 
@@ -518,23 +352,23 @@
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="sender-scope">Obszar rozmowy</label>
+            <label class="field-label" for="sender-scope">Czego dotyczy rozmowa</label>
             <select class="field-control" id="sender-scope" name="scope">
-              <option value="Wdrożenie systemu B2B / InstallerCRM">Wdrożenie systemu B2B / InstallerCRM</option>
-              <option value="Audyt AI AppSec &amp; AGOS 4.1">Audyt AI AppSec &amp; AGOS 4.1</option>
-              <option value="Automatyzacja procesów / Dedykowany system">Automatyzacja procesów / Dedykowany system</option>
+              <option value="Wdrożenie systemu B2B / InstallerCRM">Umówienie 15-min pokazu na żywo (InstallerCRM)</option>
+              <option value="Pilotaż InstallerCRM (3 miejsca)">Zgłoszenie firmy do programu pilotażowego</option>
+              <option value="Automatyzacja procesów / Dedykowany system">Integracja formularza WWW / indywidualne potrzeby</option>
             </select>
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="sender-message">Opis potrzeb lub termin demo *</label>
-            <textarea class="field-control" id="sender-message" name="message" required aria-describedby="err-message" placeholder="Napisz np. ile osób liczy zespół sprzedaży, czy chcecie konto testowe InstallerCRM lub audyt AI AppSec..."></textarea>
+            <label class="field-label" for="sender-message">Kiedy pasuje 15-min pokaz lub krótkie pytanie *</label>
+            <textarea class="field-control" id="sender-message" name="message" required aria-describedby="err-message" placeholder="Napisz np. w jakich dniach pasuje 15-min pokaz na żywo, jaki region (pokażę na dachu z Waszej okolicy) i ilu macie handlowców..."></textarea>
             <span class="field-error" id="err-message" aria-live="polite"></span>
           </div>
 
           <div class="form-actions">
             <div class="form-action-buttons">
-              <button type="submit" class="btn-primary" id="contact-submit-btn">Wyślij wiadomość</button>
+              <button type="submit" class="btn-primary" id="contact-submit-btn">Umów 15-min pokaz na żywo</button>
               <button type="button" class="btn-link" id="copy-contact-msg-btn">Kopiuj treść wiadomości</button>
               <button type="button" class="btn-secondary" id="mailto-fallback-btn" hidden>Otwórz w poczcie (mailto)</button>
             </div>
@@ -551,24 +385,22 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>
-        ANDRZEJ KOWALCZYK · KOWAL LABS (<a
+        ANDRZEJ KOWALCZYK · KOWAL LABS · INSTALLERCRM (<a
+          href="tel:+48793584371"
+          class="footer-link"
+        >793 584 371</a> · <a
           href="https://www.linkedin.com/in/andrzej-kowalczyk-7733a13274"
           target="_blank"
           rel="noopener noreferrer"
           class="footer-link"
-        >LinkedIn</a> · <a
-          href="https://github.com/kowalenko486-tech"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="footer-link"
-        >GitHub</a>) // INSTALLERCRM &amp; AGOS 4.1
+        >LinkedIn</a>)
       </span>
-      <span>NO PROOF = UNKNOWN // ZERO-CDN STATIC ARCHITECTURE</span>
+      <span>SYSTEM B2B DLA FIRM PV &amp; HVAC · PROGRAM PILOTAŻOWY</span>
     </div>
   </footer>
 
   <!-- SLIDE-OVER DRAWER -->
-  <div class="drawer-backdrop" id="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Specyfikacja techniczna systemu" hidden>
+  <div class="drawer-backdrop" id="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Szczegóły techniczne systemu InstallerCRM" hidden>
     <div class="drawer-panel" id="drawer-panel">
       <div class="drawer-header">
         <div class="drawer-meta" id="drawer-meta"></div>
