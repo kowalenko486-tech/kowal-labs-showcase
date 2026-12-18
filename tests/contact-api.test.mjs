@@ -39,6 +39,7 @@ test("Happy Path: valid contact payload sends Resend email with sanitized subjec
       body: {
         name: "Marek Nowak\r\nBcc: evil@attacker.test",
         email: "marek@oze-firma.pl",
+        phone: "+48 600 123 456",
         scope: "Wdrożenie systemu B2B / InstallerCRM",
         message: "Chcemy przetestować projektant dachu CAD 2D i oferty PDF dla 8 handlowców.",
         audience: "oze",
@@ -69,7 +70,38 @@ test("Happy Path: valid contact payload sends Resend email with sanitized subjec
     assert.doesNotMatch(sentBody.subject, /[\r\n]/);
     assert.match(sentBody.subject, /\[Kowal Labs\]/);
     assert.match(sentBody.text, /Marek Nowak/);
+    assert.match(sentBody.text, /Telefon: \+48 600 123 456/);
     assert.match(sentBody.text, /Tryb strony: oze/);
+
+    // Short callback request with valid phone OR 9-digit phone inside message must pass
+    const callbackRes = await onRequestPost({
+      request: makeRequest({
+        body: {
+          name: "Solar-Pol",
+          email: "biuro@solar-pol.pl",
+          phone: "600123456",
+          scope: "Pilotaż InstallerCRM (3 miejsca)",
+          message: "Proszę",
+          audience: "oze"
+        }
+      }),
+      env: { RESEND_API_KEY: "re_test_secret_key" }
+    });
+    assert.equal(callbackRes.status, 200);
+
+    const nineDigitRes = await onRequestPost({
+      request: makeRequest({
+        body: {
+          name: "Solar-Pol",
+          email: "biuro@solar-pol.pl",
+          scope: "Pilotaż InstallerCRM (3 miejsca)",
+          message: "600123456",
+          audience: "oze"
+        }
+      }),
+      env: { RESEND_API_KEY: "re_test_secret_key" }
+    });
+    assert.equal(nineDigitRes.status, 200);
   } finally {
     globalThis.fetch = originalFetch;
   }
@@ -160,6 +192,22 @@ test("Error & Security Paths: invalid fields return 400; missing RESEND_API_KEY 
     assert.equal(badRes.status, 400);
     const badJson = await badRes.json();
     assert.equal(badJson.ok, false);
+
+    // Invalid phone number returns 400 INVALID_PHONE
+    const badPhoneRes = await onRequestPost({
+      request: makeRequest({
+        body: {
+          name: "Jan Kowalski",
+          email: "jan@firma.pl",
+          phone: "123",
+          scope: "Wdrożenie systemu B2B / InstallerCRM",
+          message: "Proszę o kontakt w sprawie pokazu."
+        }
+      }),
+      env: { RESEND_API_KEY: "re_test_secret" }
+    });
+    assert.equal(badPhoneRes.status, 400);
+    assert.equal((await badPhoneRes.json()).error, "INVALID_PHONE");
 
     // 2. Malformed JSON
     const parseErrRes = await onRequestPost({

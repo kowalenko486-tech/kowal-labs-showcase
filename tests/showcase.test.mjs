@@ -27,6 +27,10 @@ function createFakeElement(tagName, id = null) {
     muted: false,
     paused: true,
     volume: 1,
+    duration: 38,
+    currentTime: 0,
+    preload: "none",
+    textTracks: [{ mode: "showing" }],
     parentNode: null,
     style: {},
     _listeners: listeners,
@@ -182,7 +186,11 @@ function createFakeElement(tagName, id = null) {
     },
     querySelectorAll(selector) {
       const all = collectAll(element).slice(1);
-      return all.filter((node) => matchesSelector(node, selector));
+      const parts = selector.split(",").map((s) => s.trim()).filter(Boolean);
+      return all.filter((node) => parts.some((p) => matchesSelector(node, p)));
+    },
+    requestFullscreen() {
+      return Promise.resolve();
     }
   };
 
@@ -198,11 +206,24 @@ function collectAll(root) {
 }
 
 function matchesSelector(node, selector) {
-  if (selector.startsWith("#")) {
-    return node.id === selector.slice(1);
+  let base = selector.trim();
+  if (base.includes(":not(")) {
+    const notMatches = [...base.matchAll(/:not\(([^)]+)\)/g)];
+    for (const m of notMatches) {
+      if (matchesSelector(node, m[1])) {
+        return false;
+      }
+    }
+    base = base.replace(/:not\([^)]+\)/g, "").trim();
   }
-  if (selector.startsWith("[") && selector.endsWith("]")) {
-    const inner = selector.slice(1, -1);
+  if (!base) {
+    return true;
+  }
+  if (base.startsWith("#")) {
+    return node.id === base.slice(1);
+  }
+  if (base.startsWith("[") && base.endsWith("]")) {
+    const inner = base.slice(1, -1);
     const eqIdx = inner.indexOf("=");
     if (eqIdx === -1) {
       return node.getAttribute(inner) !== null;
@@ -211,12 +232,12 @@ function matchesSelector(node, selector) {
     const attrVal = inner.slice(eqIdx + 1).trim().replace(/^["']|["']$/g, "");
     return node.getAttribute(attrName) === attrVal;
   }
-  if (selector.includes(".")) {
-    const [tag, cls] = selector.split(".");
+  if (base.includes(".")) {
+    const [tag, cls] = base.split(".");
     const tagMatch = !tag || node.tagName === tag.toUpperCase();
     return tagMatch && node.classList.contains(cls);
   }
-  return node.tagName === selector.toUpperCase();
+  return node.tagName === base.toUpperCase();
 }
 
 function mountAppHarness({
@@ -250,23 +271,41 @@ function mountAppHarness({
   const crmTabs = createFakeElement("div", "crm-tabs");
   const crmModuleDetail = createFakeElement("div", "crm-module-card");
   crmModuleDetail.id = "crm-module-detail";
+  const crmDeviceFrame = createFakeElement("div", "crm-device-frame");
   const crmDemoVideo = createFakeElement("video", "crm-demo-video");
-  crmDemoVideo.setAttribute("src", "crm-01-cad-bom.mp4");
+  crmDemoVideo.setAttribute("src", "crm-01-cad-bom.mp4?v=20261218");
   crmDemoVideo.muted = true;
+  const crmVideoCaptions = createFakeElement("track", "crm-video-captions");
+  crmVideoCaptions.setAttribute("src", "captions-crm-01.vtt?v=20261218");
+  crmDemoVideo.appendChild(crmVideoCaptions);
+  const crmSeekSlider = createFakeElement("input", "crm-seek-slider");
+  crmSeekSlider.value = "0";
+  const crmTimeDisplay = createFakeElement("span", "crm-time-display");
   const crmDeviceBadge = createFakeElement("span", "crm-device-badge");
   const crmClipFilename = createFakeElement("span", "crm-clip-filename");
   const crmPlayToggle = createFakeElement("button", "crm-play-toggle");
   const crmAudioToggle = createFakeElement("button", "crm-audio-toggle");
+  const crmCaptionsToggle = createFakeElement("button", "crm-captions-toggle");
+  const crmFullscreenBtn = createFakeElement("button", "crm-fullscreen-btn");
+  const crmSamplePdfBtn = createFakeElement("a", "crm-sample-pdf-btn");
+  crmSamplePdfBtn.setAttribute("href", "przykladowa-oferta-installercrm.pdf?v=20261218");
   const crmOpenSpecBtn = createFakeElement("button", "crm-open-spec-btn");
   const crmBookDemoBtn = createFakeElement("a", "crm-book-demo-btn");
 
+  crmDeviceFrame.appendChild(crmDemoVideo);
+  crmDeviceFrame.appendChild(crmSeekSlider);
+  crmDeviceFrame.appendChild(crmTimeDisplay);
+  crmDeviceFrame.appendChild(crmDeviceBadge);
+  crmDeviceFrame.appendChild(crmClipFilename);
+  crmDeviceFrame.appendChild(crmPlayToggle);
+  crmDeviceFrame.appendChild(crmAudioToggle);
+  crmDeviceFrame.appendChild(crmCaptionsToggle);
+  crmDeviceFrame.appendChild(crmFullscreenBtn);
+
   crmSection.appendChild(crmTabs);
   crmSection.appendChild(crmModuleDetail);
-  crmSection.appendChild(crmDemoVideo);
-  crmSection.appendChild(crmDeviceBadge);
-  crmSection.appendChild(crmClipFilename);
-  crmSection.appendChild(crmPlayToggle);
-  crmSection.appendChild(crmAudioToggle);
+  crmSection.appendChild(crmDeviceFrame);
+  crmSection.appendChild(crmSamplePdfBtn);
   crmSection.appendChild(crmOpenSpecBtn);
   crmSection.appendChild(crmBookDemoBtn);
 
@@ -283,11 +322,13 @@ function mountAppHarness({
   const hpWebsite = createFakeElement("input", "hp-website");
   const senderName = createFakeElement("input", "sender-name");
   const senderEmail = createFakeElement("input", "sender-email");
+  const senderPhone = createFakeElement("input", "sender-phone");
   const senderScope = createFakeElement("select", "sender-scope");
   senderScope.value = "Wdrożenie systemu B2B / InstallerCRM";
   const senderMessage = createFakeElement("textarea", "sender-message");
   const errName = createFakeElement("span", "err-name");
   const errEmail = createFakeElement("span", "err-email");
+  const errPhone = createFakeElement("span", "err-phone");
   const errMessage = createFakeElement("span", "err-message");
   const contactSubmitBtn = createFakeElement("button", "contact-submit-btn");
   const copyContactMsgBtn = createFakeElement("button", "copy-contact-msg-btn");
@@ -298,10 +339,12 @@ function mountAppHarness({
   contactForm.appendChild(hpWebsite);
   contactForm.appendChild(senderName);
   contactForm.appendChild(senderEmail);
+  contactForm.appendChild(senderPhone);
   contactForm.appendChild(senderScope);
   contactForm.appendChild(senderMessage);
   contactForm.appendChild(errName);
   contactForm.appendChild(errEmail);
+  contactForm.appendChild(errPhone);
   contactForm.appendChild(errMessage);
   contactForm.appendChild(contactSubmitBtn);
   contactForm.appendChild(copyContactMsgBtn);
@@ -357,7 +400,8 @@ function mountAppHarness({
       return collectAll(body).find((n) => matchesSelector(n, selector)) || null;
     },
     querySelectorAll(selector) {
-      return collectAll(body).filter((n) => matchesSelector(n, selector));
+      const parts = selector.split(",").map((s) => s.trim()).filter(Boolean);
+      return collectAll(body).filter((n) => parts.some((p) => matchesSelector(n, p)));
     },
     addEventListener(type, handler) {
       if (!docListeners.has(type)) docListeners.set(type, []);
@@ -478,11 +522,18 @@ function mountAppHarness({
       contactSection,
       crmTabs,
       crmModuleDetail,
+      crmDeviceFrame,
       crmDemoVideo,
+      crmVideoCaptions,
+      crmSeekSlider,
+      crmTimeDisplay,
       crmDeviceBadge,
       crmClipFilename,
       crmPlayToggle,
       crmAudioToggle,
+      crmCaptionsToggle,
+      crmFullscreenBtn,
+      crmSamplePdfBtn,
       crmOpenSpecBtn,
       crmBookDemoBtn,
       drawerBackdrop,
@@ -496,10 +547,12 @@ function mountAppHarness({
       hpWebsite,
       senderName,
       senderEmail,
+      senderPhone,
       senderScope,
       senderMessage,
       errName,
       errEmail,
+      errPhone,
       errMessage,
       contactSubmitBtn,
       copyContactMsgBtn,
@@ -536,17 +589,54 @@ test("Static security, CSP connect-src, OZE-only focus, phone CTA & clean assets
   assert.doesNotMatch(html, /\sstyle\s*=/i);
   assert.doesNotMatch(html, /\son[a-z]+\s*=/i);
 
-  // AGOS / AppSec views and unused background videos must be absent from the OZE landing page
-  assert.doesNotMatch(html + js, /agos-battle|AGOS 4\.1|forge-hero-press\.mp4|InjecAgent|crm-02-webhook-v2\.mp4/i);
+  // AGOS / AppSec views, obsolete Mój Prąd 6.0, unsupported HVAC/heat pumps, and deleted media must stay absent
+  assert.doesNotMatch(
+    html + js,
+    /agos-battle|AGOS 4\.1|forge-hero-press\.mp4|InjecAgent|crm-02-webhook-v2\.mp4|poster-crm-02\.jpg/i
+  );
   assert.doesNotMatch(html + js, /installer-crm\.onrender\.com/i);
   assert.doesNotMatch(html + js, /IS_PUBLIC_DEMO=False/);
+  assert.doesNotMatch(html + js, /pomp(?:y|a|ie|ach|om)?\s+ciep[łl]|\bHVAC\b/i, "Heat pump / HVAC claims must not be advertised");
+  assert.doesNotMatch(html + js, /M[oó]j\s+Pr[aą]d\s+6\.0/i, "Expired Mój Prąd 6.0 must be replaced with PME 2");
 
-  // Real identity, phone CTA, email, LinkedIn & 15-min demo focus
+  // SEO metadata, canonical, OG/Twitter, anti-soft-404 files & CORP override for og-image
+  const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+  assert.ok(descMatch, "meta description must exist");
+  assert.ok(descMatch[1].length <= 155, `meta description must be <= 155 chars, got ${descMatch[1].length}`);
+  assert.match(html, /<link\s+rel="canonical"\s+href="https:\/\/www\.kowalenkotech\.pl\/"/i);
+  assert.match(html, /<meta\s+property="og:image"\s+content="https:\/\/www\.kowalenkotech\.pl\/og-image\.jpg"/i);
+  assert.match(html, /<meta\s+name="twitter:card"\s+content="summary_large_image"/i);
+  assert.match(headers, /\/og-image\.jpg[\s\S]*Cross-Origin-Resource-Policy:\s*cross-origin/i);
+  assert.match(headers, /\/\*\.pdf[\s\S]*Content-Type:\s*application\/pdf/i);
+
+  const samplePdfPath = path.join(ROOT_DIR, "przykladowa-oferta-installercrm.pdf");
+  assert.equal(fs.existsSync(samplePdfPath), true, "przykladowa-oferta-installercrm.pdf must exist");
+  assert.ok(fs.statSync(samplePdfPath).size < 1000000, "sample PDF must be < 1 000 000 B");
+  assert.equal(fs.readFileSync(samplePdfPath).subarray(0, 5).toString("ascii"), "%PDF-");
+  assert.match(html, /href="przykladowa-oferta-installercrm\.pdf\?v=[a-z0-9_-]+"[^>]*rel="noopener noreferrer"/i);
+
+  for (const seoFile of ["robots.txt", "sitemap.xml", "404.html", "captions-crm-01.vtt", "captions-crm-03.vtt"]) {
+    assert.equal(fs.existsSync(path.join(ROOT_DIR, seoFile)), true, `${seoFile} must exist`);
+  }
+  assert.match(readWorkspaceFile("captions-crm-01.vtt"), /^WEBVTT/);
+  assert.match(readWorkspaceFile("captions-crm-03.vtt"), /^WEBVTT/);
+
+  for (const deletedMedia of ["crm-02-webhook-v2.mp4", "poster-crm-02.jpg", "forge-hero-press.mp4"]) {
+    assert.equal(fs.existsSync(path.join(ROOT_DIR, deletedMedia)), false, `${deletedMedia} must remain deleted`);
+  }
+
+  // Real identity, phone CTA, email, LinkedIn, 30-day pilot, PME 2, zero-commission subscription & sample PDF button
   assert.match(html, /Andrzej Kowalczyk/);
   assert.match(html, /href="tel:\+48793584371"/);
   assert.match(html, /793 584 371/);
   assert.match(html, /Umów 15-min pokaz na żywo/);
+  assert.match(html, /id="crm-sample-pdf-btn"/);
+  assert.match(html, /id="sender-phone"/);
   assert.match(html, /id="problemy"/);
+  assert.match(html, /PME 2/);
+  assert.match(html, /30 dni/);
+  assert.match(html, /0 zł prowizji/);
+  assert.match(html, /art\. 28 RODO/);
   assert.match(
     html,
     /href="https:\/\/www\.linkedin\.com\/in\/andrzej-kowalczyk-7733a13274"[^>]*rel="noopener noreferrer"/
@@ -554,10 +644,10 @@ test("Static security, CSP connect-src, OZE-only focus, phone CTA & clean assets
   assert.match(html, /kowalenko2201@gmail\.com/);
 
   // Video & image assets referenced on the page must exist and stay lightweight
-  for (const posterFile of ["poster-crm-01.jpg", "poster-crm-03.jpg"]) {
-    const fullPath = path.join(ROOT_DIR, posterFile);
-    assert.equal(fs.existsSync(fullPath), true, `${posterFile} must exist`);
-    assert.ok(fs.statSync(fullPath).size < 150000, `${posterFile} must be < 150 000 B`);
+  for (const imageFile of ["poster-crm-01.jpg", "poster-crm-03.jpg", "og-image.jpg"]) {
+    const fullPath = path.join(ROOT_DIR, imageFile);
+    assert.equal(fs.existsSync(fullPath), true, `${imageFile} must exist`);
+    assert.ok(fs.statSync(fullPath).size < 150000, `${imageFile} must be < 150 000 B`);
   }
   for (const videoFile of ["crm-01-cad-bom.mp4", "crm-03-oferta.mp4"]) {
     assert.equal(fs.existsSync(path.join(ROOT_DIR, videoFile)), true, `${videoFile} must exist`);
@@ -569,14 +659,16 @@ test("Static security, CSP connect-src, OZE-only focus, phone CTA & clean assets
   assert.ok(fs.statSync(authorPhotoPath).size < 90000, "author-andrzej-kowalczyk.jpg must be < 90 000 B");
   assert.match(html, /href="styles\.css\?v=[a-z0-9_-]+"/i, "styles.css must include cache-busting version query");
   assert.match(html, /src="app\.js\?v=[a-z0-9_-]+"/i, "app.js must include cache-busting version query");
+  assert.match(html, /src="crm-01-cad-bom\.mp4\?v=[a-z0-9_-]+"/i, "MP4 url must include version query");
 });
 
-test("Happy Path: WAI-ARIA video tabs switch between 2 InstallerCRM clips preserving focus", () => {
+test("Happy Path: WAI-ARIA video tabs switch between 2 InstallerCRM clips, captions & scrub bar preserving focus", () => {
   const { document, elements } = mountAppHarness();
   const crmButtons = elements.crmTabs.querySelectorAll('[role="tab"]');
   assert.equal(crmButtons.length, 2);
 
-  assert.equal(elements.crmDemoVideo.getAttribute("src"), "crm-01-cad-bom.mp4");
+  assert.equal(elements.crmDemoVideo.getAttribute("src"), "crm-01-cad-bom.mp4?v=20261218");
+  assert.equal(elements.crmVideoCaptions.getAttribute("src"), "captions-crm-01.vtt?v=20261218");
 
   const secondTabRef = crmButtons[1];
   secondTabRef.focus();
@@ -587,15 +679,20 @@ test("Happy Path: WAI-ARIA video tabs switch between 2 InstallerCRM clips preser
   assert.ok(document.activeElement === secondTabRef, "Focus must stay on clicked tab");
   assert.equal(secondTabRef.getAttribute("aria-selected"), "true");
   assert.equal(secondTabRef.getAttribute("tabindex"), "0");
-  assert.equal(elements.crmDemoVideo.getAttribute("src"), "crm-03-oferta.mp4");
-  assert.equal(elements.crmDemoVideo.getAttribute("poster"), "poster-crm-03.jpg");
+  assert.equal(elements.crmDemoVideo.getAttribute("src"), "crm-03-oferta.mp4?v=20261218");
+  assert.equal(elements.crmDemoVideo.getAttribute("poster"), "poster-crm-03.jpg?v=20261218");
+  assert.equal(elements.crmVideoCaptions.getAttribute("src"), "captions-crm-03.vtt?v=20261218");
+
+  elements.crmCaptionsToggle.click();
+  assert.equal(elements.crmCaptionsToggle.getAttribute("aria-pressed"), "false");
+  assert.equal(elements.crmDemoVideo.textTracks[0].mode, "hidden");
 
   secondTabRef.dispatchEvent({ type: "keydown", key: "ArrowLeft", target: secondTabRef });
   assert.ok(document.activeElement === crmButtons[0]);
-  assert.equal(elements.crmDemoVideo.getAttribute("src"), "crm-01-cad-bom.mp4");
+  assert.equal(elements.crmDemoVideo.getAttribute("src"), "crm-01-cad-bom.mp4?v=20261218");
 });
 
-test("Happy Path: Drawer sets inert on background elements, updates aria-labelledby, and restores focus on close", () => {
+test("Happy Path: Drawer opens for technical spec including direct 10-page PDF link, sets inert and restores focus", () => {
   const { document, elements } = mountAppHarness();
 
   elements.crmOpenSpecBtn.focus();
@@ -607,6 +704,11 @@ test("Happy Path: Drawer sets inert on background elements, updates aria-labelle
   assert.equal(elements.footer.inert, true);
   assert.equal(elements.drawerBackdrop.getAttribute("aria-labelledby"), "drawer-title");
   assert.ok(document.activeElement === elements.drawerCloseBtn);
+
+  const pdfLinks = collectAll(elements.drawerContent).filter(
+    (n) => n.tagName === "A" && String(n.getAttribute("href") || "").startsWith("przykladowa-oferta-installercrm.pdf")
+  );
+  assert.equal(pdfLinks.length, 1, "Spec drawer must include a direct link to the 10-page sample PDF");
 
   document.dispatchEvent({ type: "keydown", key: "Escape" });
   assert.equal(elements.drawerBackdrop.hidden, true);
@@ -620,6 +722,7 @@ test("Happy Path: Video play/pause, volumechange & IntersectionObserver work cle
   assert.equal(observers.length, 1);
   observers[0].trigger(true);
   assert.equal(elements.crmDemoVideo.paused, false);
+  assert.equal(elements.crmDemoVideo.getAttribute("preload"), "metadata");
 
   elements.crmPlayToggle.click();
   assert.equal(elements.crmDemoVideo.paused, true);
@@ -638,25 +741,31 @@ test("Happy Path: Video play/pause, volumechange & IntersectionObserver work cle
   assert.equal(elements.crmDemoVideo.paused, true);
 });
 
-test("Happy Path: Demo CTAs pre-fill scope & focus form; copy phone and email write to clipboard", () => {
+test("Happy Path: Demo and pilot CTAs pre-fill matching scope, button label & focus; copy actions write clipboard", () => {
   const { document, elements, clipboardWrites } = mountAppHarness();
 
   elements.senderScope.value = "Automatyzacja procesów / Dedykowany system";
   elements.pilotApplyBtn.click();
-  assert.equal(elements.senderScope.value, "Wdrożenie systemu B2B / InstallerCRM");
+  assert.equal(elements.senderScope.value, "Pilotaż InstallerCRM (3 miejsca)");
+  assert.equal(elements.contactSubmitBtn.textContent, "Zgłoś firmę do pilotażu");
   assert.ok(document.activeElement === elements.senderName);
+
+  elements.crmBookDemoBtn.click();
+  assert.equal(elements.senderScope.value, "Wdrożenie systemu B2B / InstallerCRM");
+  assert.equal(elements.contactSubmitBtn.textContent, "Umów 15-min pokaz na żywo");
 
   elements.copyPhoneBtn.click();
   elements.copyEmailBtn.click();
   assert.deepEqual(clipboardWrites, ["793 584 371", "kowalenko2201@gmail.com"]);
 });
 
-test("Happy Path: Valid contact form submits JSON POST /api/contact and resets on 200 OK", async () => {
+test("Happy Path: Valid contact form submits phone + JSON POST /api/contact (including 9-digit callback) and resets", async () => {
   const { fetchCalls, elements } = mountAppHarness();
 
   elements.senderName.value = "Jan Kowalski";
   elements.senderEmail.value = "jan@firma-oze.pl";
-  elements.senderMessage.value = "Chcemy umówić 15-min pokaz InstallerCRM dla zespołu 6 handlowców.";
+  elements.senderPhone.value = "+48 600 123 456";
+  elements.senderMessage.value = "Proszę";
 
   elements.contactForm.dispatchEvent({ type: "submit" });
   await new Promise((r) => setTimeout(r, 0));
@@ -667,22 +776,26 @@ test("Happy Path: Valid contact form submits JSON POST /api/contact and resets o
   const sent = JSON.parse(fetchCalls[0].init.body);
   assert.equal(sent.name, "Jan Kowalski");
   assert.equal(sent.email, "jan@firma-oze.pl");
+  assert.equal(sent.phone, "+48 600 123 456");
   assert.equal(sent.audience, "oze");
   assert.match(elements.formStatus.textContent, /wysłana/i);
   assert.equal(elements.senderName.value, "");
+  assert.equal(elements.senderPhone.value, "");
   assert.equal(elements.mailtoFallbackBtn.hidden, true);
 });
 
-test("Error & Security Path: Invalid fields block fetch; honeypot suppresses fetch; 503 backend failure surfaces mailto fallback", async () => {
+test("Error & Security Path: Invalid fields/phone block fetch; honeypot suppresses fetch; 400 shows readable message; 503 surfaces mailto fallback", async () => {
   const invalidRun = mountAppHarness();
   invalidRun.elements.senderName.value = "A";
   invalidRun.elements.senderEmail.value = "niepoprawny";
+  invalidRun.elements.senderPhone.value = "12";
   invalidRun.elements.senderMessage.value = "krótko";
   invalidRun.elements.contactForm.dispatchEvent({ type: "submit" });
   await new Promise((r) => setTimeout(r, 0));
 
   assert.equal(invalidRun.fetchCalls.length, 0);
   assert.equal(invalidRun.elements.senderName.getAttribute("aria-invalid"), "true");
+  assert.equal(invalidRun.elements.senderPhone.getAttribute("aria-invalid"), "true");
   assert.ok(invalidRun.document.activeElement === invalidRun.elements.senderName);
 
   invalidRun.elements.hpWebsite.value = "https://spam.invalid";
@@ -691,6 +804,22 @@ test("Error & Security Path: Invalid fields block fetch; honeypot suppresses fet
   await new Promise((r) => setTimeout(r, 0));
   assert.equal(invalidRun.fetchCalls.length, 0);
   assert.equal(invalidRun.elements.senderName.value, "");
+
+  const badReqRun = mountAppHarness({
+    fetchImpl: async () => ({
+      ok: false,
+      status: 400,
+      async json() {
+        return { ok: false, error: "INVALID_NAME", message: "Podaj imię lub nazwę firmy (2–120 znaków)." };
+      }
+    })
+  });
+  badReqRun.elements.senderName.value = "Anna Nowak";
+  badReqRun.elements.senderEmail.value = "anna@oze.pl";
+  badReqRun.elements.senderMessage.value = "Proszę o kontakt w sprawie pokazu InstallerCRM w firmie PV.";
+  badReqRun.elements.contactForm.dispatchEvent({ type: "submit" });
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(badReqRun.elements.formStatus.textContent, "Podaj imię lub nazwę firmy (2–120 znaków).");
 
   const fallbackRun = mountAppHarness({
     fetchImpl: async () => ({

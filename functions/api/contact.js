@@ -12,7 +12,7 @@ const ALLOWED_SCOPES = new Set([
   "Pilotaż InstallerCRM (3 miejsca)",
   "Automatyzacja procesów / Dedykowany system"
 ]);
-const ALLOWED_AUDIENCES = new Set(["oze", "appsec"]);
+const ALLOWED_AUDIENCES = new Set(["oze"]);
 
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
@@ -116,6 +116,7 @@ export async function onRequestPost(context) {
 
   const name = stripHeaderBreaks(data.name);
   const email = stripHeaderBreaks(data.email);
+  const phone = stripHeaderBreaks(data.phone);
   const rawScope = stripHeaderBreaks(data.scope);
   const scope = ALLOWED_SCOPES.has(rawScope)
     ? rawScope
@@ -137,9 +138,25 @@ export async function onRequestPost(context) {
     );
   }
 
-  if (message.length < 10 || message.length > 4000) {
+  const phoneDigits = phone.replace(/\D/g, "").length;
+  if (
+    phone.length > 0 &&
+    (phone.length > 30 || !/^[0-9+\s()-]{7,30}$/.test(phone) || phoneDigits < 7 || phoneDigits > 15)
+  ) {
     return jsonResponse(
-      { ok: false, error: "INVALID_MESSAGE", message: "Wiadomość musi mieć od 10 do 4000 znaków." },
+      { ok: false, error: "INVALID_PHONE", message: "Podaj poprawny numer telefonu (7–15 cyfr) lub zostaw pole puste." },
+      400
+    );
+  }
+
+  const minMessageLength = phone.length > 0 ? 3 : 9;
+  if (message.length < minMessageLength || message.length > 4000) {
+    return jsonResponse(
+      {
+        ok: false,
+        error: "INVALID_MESSAGE",
+        message: "Wiadomość musi mieć od " + minMessageLength + " do 4000 znaków."
+      },
       400
     );
   }
@@ -169,6 +186,7 @@ export async function onRequestPost(context) {
   const textBody = [
     `Nadawca: ${name}`,
     `E-mail: ${email}`,
+    `Telefon: ${phone || "nie podano"}`,
     `Obszar: ${scope}`,
     `Tryb strony: ${audience}`,
     "",

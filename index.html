@@ -5,18 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'self' mailto:;">
   <meta name="theme-color" content="#0b0d10">
-  <meta name="description" content="InstallerCRM — wycena dachu na mapie, automatyczna lista materiałów i 10-stronicowa oferta PDF (net-billing, Mój Prąd 6.0) w ~2 minuty. Program pilotażowy dla 3 pierwszych firm PV i HVAC.">
+  <meta name="description" content="InstallerCRM dla firm PV i magazynów energii: wycena dachu, BOM i oferta PDF (Net-billing, PME 2) w ~2 min. 30-dniowy bezpłatny pilotaż dla 3 firm.">
+  <link rel="canonical" href="https://www.kowalenkotech.pl/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
-  <meta property="og:title" content="InstallerCRM · System B2B dla firm PV i pomp ciepła — Kowal Labs">
-  <meta property="og:description" content="Wycena dachu na mapie satelitarnej, automatyczna lista materiałów i 10-stronicowa oferta PDF z wyliczeniem zwrotu. Bezpłatny pilotaż dla 3 firm OZE.">
-  <meta name="twitter:card" content="summary">
-  <title>InstallerCRM · System B2B dla firm PV i pomp ciepła — Kowal Labs</title>
+  <meta property="og:site_name" content="InstallerCRM — Kowal Labs">
+  <meta property="og:url" content="https://www.kowalenkotech.pl/">
+  <meta property="og:title" content="InstallerCRM · System B2B dla firm PV i magazynów energii — Kowal Labs">
+  <meta property="og:description" content="Wycena dachu PV na mapie i zdjęciu, automatyczna lista materiałów oraz 10-stronicowa oferta PDF (Net-billing, PME 2, ulga PIT). 30 dni bezpłatnego pilotażu.">
+  <meta property="og:image" content="https://www.kowalenkotech.pl/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="InstallerCRM — wycena dachu PV, automatyczna lista materiałów i 10-stronicowa oferta PDF">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.kowalenkotech.pl/og-image.jpg">
+  <title>InstallerCRM · System B2B dla firm PV i magazynów energii — Kowal Labs</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261211">
-  <script src="app.js?v=20261211" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261218">
+  <script src="app.js?v=20261218" defer></script>
 </head>
 <body data-audience="oze">
+  <a href="#hero-heading" class="skip-link">Przejdź do treści</a>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand" aria-label="InstallerCRM Strona Główna">
@@ -32,10 +42,11 @@
           <a href="#kontakt">Kontakt</a>
         </nav>
         <a href="tel:+48793584371" class="topbar-phone" aria-label="Zadzwoń pod numer 793 584 371">
-          tel. 793 584 371
+          <span class="phone-prefix">tel. </span>793 584 371
         </a>
         <a href="#kontakt" class="btn-primary topbar-cta" id="topbar-demo-cta">
-          Umów 15-min pokaz
+          <span class="cta-label-full">Umów 15-min pokaz</span>
+          <span class="cta-label-short">Pokaz 15m</span>
         </a>
       </div>
     </div>
@@ -45,25 +56,25 @@
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-grid">
         <div>
-          <div class="hero-eyebrow" id="hero-eyebrow">INSTALLERCRM · SYSTEM DLA FIRM FOTOWOLTAICZNYCH I POMP CIEPŁA</div>
-          <h1 id="hero-heading">Wycena dachu, lista materiałów i oferta PDF w 2 minuty zamiast w 2 godziny.</h1>
+          <div class="hero-eyebrow" id="hero-eyebrow">INSTALLERCRM · SYSTEM DLA FIRM FOTOWOLTAICZNYCH I MAGAZYNÓW ENERGII</div>
+          <h1 id="hero-heading" tabindex="-1">Wycena dachu PV, lista materiałów i oferta PDF w 2 minuty zamiast w 2 godziny.</h1>
           <p class="hero-lead" id="hero-lead">
-            Nazywam się Andrzej Kowalczyk (Kowal Labs). Stworzyłem InstallerCRM dla polskich firm PV i HVAC: handlowiec zaznacza dach na zdjęciu satelitarnym, a system sam liczy moduły, szyny i haki oraz przygotowuje 10-stronicową ofertę PDF (net-billing, Mój Prąd 6.0). Zapytania ze strony WWW i z e-maila trafiają do CRM automatycznie — bez Excela i przepisywania.
+            Nazywam się Andrzej Kowalczyk (Kowal Labs). Stworzyłem InstallerCRM dla polskich firm instalujących fotowoltaikę i magazyny energii: handlowiec zaznacza dach na mapie satelitarnej lub zdjęciu (Smart CAD), a system sam liczy moduły, szyny i haki oraz przygotowuje 10-stronicową ofertę PDF (Net-billing / Net-metering, program Przydomowe Magazyny Energii PME 2, ulga PIT). Zapytania z WWW i e-maila trafiają prosto do CRM.
           </p>
           <div class="hero-actions">
             <a href="#kontakt" class="btn-primary" id="hero-primary-cta">Umów 15-min pokaz na żywo</a>
             <a href="#installercrm" class="btn-secondary" id="hero-secondary-cta">Zobacz 2 nagrania z aplikacji</a>
           </div>
-          <p class="hero-assurance" id="hero-assurance">Bezpłatny pilotaż dla 3 pierwszych firm · uruchomienie do 14 dni · dane w UE, eksport CSV/XLSX w każdej chwili</p>
+          <p class="hero-assurance" id="hero-assurance">30 dni bezpłatnego pilotażu bez zobowiązań (3 miejsca) · uruchomienie do 14 dni · po teście stały abonament bez prowizji od ofert · dane w UE</p>
         </div>
         <a href="#installercrm" class="hero-shot" aria-label="Zobacz nagrania z działającego InstallerCRM">
           <img
             class="hero-shot-img"
-            src="poster-crm-01.jpg"
-            alt="Ekran InstallerCRM: projekt dachu na zdjęciu satelitarnym"
-            width="540"
-            height="960"
-            decoding="async"
+            src="poster-crm-01.jpg?v=20261218"
+            alt="Ekran InstallerCRM: układ paneli fotowoltaicznych na dachu w Smart CAD z omijaniem kominów"
+            width="720"
+            height="1280"
+            fetchpriority="high"
           >
           <span class="hero-chip hero-chip--top">Oferta PDF · 10 stron</span>
           <span class="hero-chip hero-chip--bottom">Lista materiałów liczona automatycznie</span>
@@ -75,16 +86,16 @@
           <span class="telemetry-value telemetry-value--accent" id="hero-metric-0-val">~2 min zamiast ~2 h</span>
         </div>
         <div class="telemetry-cell">
-          <span class="telemetry-label" id="hero-metric-1-label">Lista materiałów</span>
-          <span class="telemetry-value telemetry-value--ok" id="hero-metric-1-val">Liczona automatycznie</span>
+          <span class="telemetry-label" id="hero-metric-1-label">Lista materiałów i dotacje</span>
+          <span class="telemetry-value telemetry-value--ok" id="hero-metric-1-val">Auto-BOM + reguły PME 2</span>
         </div>
         <div class="telemetry-cell">
-          <span class="telemetry-label" id="hero-metric-2-label">Zapytania z WWW i e-maila</span>
-          <span class="telemetry-value" id="hero-metric-2-val">Prosto do CRM</span>
+          <span class="telemetry-label" id="hero-metric-2-label">Zapytania z WWW (webhook)</span>
+          <span class="telemetry-value" id="hero-metric-2-val">&lt; 1 s do tablicy Kanban</span>
         </div>
         <div class="telemetry-cell">
-          <span class="telemetry-label" id="hero-metric-3-label">Uruchomienie</span>
-          <span class="telemetry-value" id="hero-metric-3-val">Do 14 dni</span>
+          <span class="telemetry-label" id="hero-metric-3-label">Pilotaż bez zobowiązań</span>
+          <span class="telemetry-value" id="hero-metric-3-val">Do 14 dni start · 30 dni testu</span>
         </div>
       </aside>
     </section>
@@ -93,7 +104,7 @@
     <section id="problemy" class="section-block" aria-labelledby="problems-heading">
       <div class="section-head">
         <div>
-          <div class="section-kicker">Dlaczego powstał InstallerCRM // Konkretne zatory w sprzedaży OZE</div>
+          <div class="section-kicker">Dlaczego powstał InstallerCRM // Konkretne zatory w sprzedaży PV i magazynów</div>
           <h2 class="section-title" id="problems-heading">3 problemy, które usuwasz w jednym systemie</h2>
           <p class="section-sub">
             Zamiast sklejać wycenę z konfiguratora hurtowni, arkusza w Excelu i dokumentu w Wordzie, handlowiec i właściciel pracują na jednym ekranie w przeglądarce.
@@ -105,29 +116,29 @@
         <li class="process-step reveal-on-scroll">
           <span class="step-num">PROBLEM 01</span>
           <h3>1–2 godziny na ofertę i pomyłki w materiałach</h3>
-          <p>Zaznaczasz dach na zdjęciu satelitarnym i omijasz kominy, a system sam liczy moc, falownik oraz pełną listę materiałów (moduły, klemy, szyny, haki) dla ekipy i hurtowni.</p>
+          <p>Zaznaczasz dach na mapie satelitarnej lub zdjęciu w Smart CAD i omijasz kominy, a system sam liczy moc, falownik oraz pełną listę materiałów (moduły, klemy, szyny, haki) dla ekipy i hurtowni.</p>
         </li>
         <li class="process-step reveal-on-scroll">
           <span class="step-num">PROBLEM 02</span>
           <h3>Uciekające zapytania z WWW i skrzynki</h3>
-          <p>Zgłoszenie z formularza na stronie (np. WordPress) lub e-maila samo tworzy kartę klienta w CRM z mocą, typem dachu i zdjęciami — bez ręcznego przepisywania przez biuro.</p>
+          <p>Zgłoszenie z formularza na stronie (np. WordPress) przez webhook (&lt; 1 s, z zapisem zgody RODO) lub e-maila automatycznie zakłada kartę klienta na tablicy Kanban — bez ręcznego przepisywania przez biuro.</p>
         </li>
         <li class="process-step reveal-on-scroll">
           <span class="step-num">PROBLEM 03</span>
-          <h3>Zaniżanie marży i chaos w PDF-ach</h3>
-          <p>Ceny i marże liczy serwer, więc handlowiec nie zmieni ich w przeglądarce. Klient dostaje gotowy 10-stronicowy PDF z 20-letnim ROI (net-billing, Mój Prąd 6.0), a umowa sama rozróżnia 8% i 23% VAT.</p>
+          <h3>Zaniżanie marży i nieaktualne kalkulacje PDF</h3>
+          <p>Ceny i marże liczy serwer, więc handlowiec nie zmieni ich w przeglądarce. 10-stronicowy PDF liczy Net-billing/Net-metering, dotację PME 2 i ulgę PIT (domyślnie 0 zł / 0%, dopóki handlowiec ich nie włączy), a umowa sama rozróżnia 8% i 23% VAT.</p>
         </li>
       </ol>
     </section>
 
-    <!-- [02] INSTALLERCRM — 2 KRÓTKIE NAGRANIA Z APLIKACJI -->
+    <!-- [02] INSTALLERCRM — NAGRANIA I PRÓBKA PDF -->
     <section id="installercrm" class="section-block" aria-labelledby="crm-heading">
       <div class="section-head">
         <div>
           <div class="section-kicker">Zobacz aplikację na żywo // Bez makiet i slajdów</div>
           <h2 class="section-title" id="crm-heading">2 krótkie nagrania z działającego systemu</h2>
           <p class="section-sub">
-            Poniżej zobaczysz rzeczywisty widok pracy handlowca: od zaznaczenia dachu na mapie i automatycznej listy materiałów, po gotową 10-stronicową ofertę PDF dla klienta.
+            Poniżej zobaczysz rzeczywisty widok pracy handlowca: od zaznaczenia dachu i automatycznej listy materiałów, po gotową 10-stronicową ofertę PDF dla klienta. Podczas 15-min pokazu pokazujemy również automatyczne wpadanie leadów z WWW (<span class="badge-mono">POST /webhook/lead</span>).
           </p>
         </div>
       </div>
@@ -139,25 +150,34 @@
               <span class="card-index">[INSTALLERCRM]</span>
               <span class="card-cat">Projekt dachu, lista materiałów i oferta PDF</span>
             </div>
-            <span class="card-status card-status--verified">PROGRAM PILOTAŻOWY · 3 MIEJSCA</span>
+            <span class="card-status card-status--verified">PILOTAŻ 30 DNI · 3 MIEJSCA</span>
           </div>
 
-          <div class="crm-tabs" id="crm-tabs" role="tablist" aria-label="Nagrania wideo InstallerCRM"></div>
+          <div class="crm-tabs" id="crm-tabs" role="tablist" aria-label="Nagrania wideo InstallerCRM">
+            <noscript>
+              <p class="noscript-note">Włącz JavaScript, aby przełączać nagrania (1: Projekt dachu CAD + BOM, 2: Oferta PDF i ROI).</p>
+            </noscript>
+          </div>
 
-          <div class="crm-module-card" id="crm-module-detail" role="tabpanel" tabindex="0"></div>
+          <div class="crm-module-card" id="crm-module-detail" role="tabpanel" tabindex="0">
+            <noscript>
+              <h3 class="crm-module-title">Projekt dachu, lista materiałów i 10-stronicowa oferta PDF</h3>
+              <p class="crm-module-desc">System obsługuje projekt dachu (Smart CAD / satelita), automatyczną listę materiałów (BOM), kalkulację Net-billing / Net-metering, dotację PME 2 i ulgę PIT oraz umowy 8%/23% VAT.</p>
+            </noscript>
+          </div>
 
           <div class="crm-stack-grid">
             <div class="metric-box">
               <span class="metric-key">Oferta dla klienta</span>
-              <span class="metric-val">10 stron PDF + zwrot z inwestycji 20 lat</span>
+              <span class="metric-val">10 str. PDF + 20 lat ROI + PME 2 / PIT</span>
             </div>
             <div class="metric-box">
               <span class="metric-key">Projekt dachu</span>
-              <span class="metric-val">Rysunek na mapie + lista materiałów</span>
+              <span class="metric-val">Smart CAD / satelita + Auto-BOM</span>
             </div>
             <div class="metric-box">
-              <span class="metric-key">VAT i RODO</span>
-              <span class="metric-val">8% / 23% automatycznie, PESEL szyfrowany</span>
+              <span class="metric-key">Leady i RODO</span>
+              <span class="metric-val">Webhook &lt; 1 s, PESEL szyfrowany</span>
             </div>
             <div class="metric-box">
               <span class="metric-key">Ochrona marży</span>
@@ -169,6 +189,15 @@
             <a href="#kontakt" class="btn-primary" id="crm-book-demo-btn">
               Umów 15-min pokaz na żywo
             </a>
+            <a
+              href="przykladowa-oferta-installercrm.pdf?v=20261218"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+              id="crm-sample-pdf-btn"
+            >
+              Przykładowa oferta PDF (10 str.) &#8599;
+            </a>
             <button type="button" class="btn-secondary" id="crm-open-spec-btn">
               Szczegóły techniczne systemu →
             </button>
@@ -176,7 +205,7 @@
         </div>
 
         <aside class="device-column" aria-label="Odtwarzacz demonstracyjny InstallerCRM">
-          <div class="device-frame">
+          <div class="device-frame" id="crm-device-frame">
             <div class="device-topbar">
               <span>Widok handlowca w terenie</span>
               <span class="device-live-tag" id="crm-device-badge">WIDEO 01/02</span>
@@ -185,13 +214,39 @@
               <video
                 id="crm-demo-video"
                 class="crm-video"
-                src="crm-01-cad-bom.mp4"
-                poster="poster-crm-01.jpg"
+                src="crm-01-cad-bom.mp4?v=20261218"
+                poster="poster-crm-01.jpg?v=20261218"
+                width="1080"
+                height="1920"
+                loading="lazy"
                 loop
                 muted
                 playsinline
-                preload="metadata"
-              ></video>
+                preload="none"
+              >
+                <track
+                  id="crm-video-captions"
+                  kind="captions"
+                  srclang="pl"
+                  label="Polskie napisy"
+                  src="captions-crm-01.vtt?v=20261218"
+                  default
+                >
+              </video>
+            </div>
+            <div class="device-scrubber-row">
+              <label for="crm-seek-slider" class="visually-hidden">Przewiń nagranie</label>
+              <input
+                type="range"
+                id="crm-seek-slider"
+                class="device-seek"
+                min="0"
+                max="38"
+                step="0.1"
+                value="0"
+                aria-label="Postęp nagrania wideo"
+              >
+              <span class="device-time" id="crm-time-display">0:00 / 0:38</span>
             </div>
             <div class="device-controls">
               <button
@@ -208,8 +263,26 @@
                 class="audio-toggle-btn"
                 aria-pressed="false"
               >
-                Dźwięk: WYCISZONY
+                Dźwięk: WYŁ.
               </button>
+              <button
+                type="button"
+                id="crm-captions-toggle"
+                class="audio-toggle-btn"
+                aria-pressed="true"
+              >
+                Napisy: WŁ.
+              </button>
+              <button
+                type="button"
+                id="crm-fullscreen-btn"
+                class="audio-toggle-btn"
+                aria-label="Otwórz wideo na pełnym ekranie"
+              >
+                Pełny ekran
+              </button>
+            </div>
+            <div class="device-meta-footer">
               <span class="device-clip-file" id="crm-clip-filename">Nagranie z działającego systemu · 38 s</span>
             </div>
           </div>
@@ -221,11 +294,11 @@
     <section id="wspolpraca" class="section-block" aria-labelledby="pilot-heading">
       <div class="section-head">
         <div>
-          <div class="section-kicker">Jak zacząć // Program pilotażowy</div>
-          <h2 class="section-title" id="pilot-heading">Program pilotażowy InstallerCRM: 3 miejsca dla firm OZE</h2>
+          <div class="section-kicker">Jak zacząć // Zamknięty program pilotażowy</div>
+          <h2 class="section-title" id="pilot-heading">Program pilotażowy InstallerCRM: 3 miejsca dla firm PV i magazynów energii</h2>
           <p class="section-sub">
-            Szukam trzech firm instalujących fotowoltaikę lub pompy ciepła, które jako pierwsze przetestują system na swoich zleceniach.
-            Pokaz i okres testowy są bezpłatne — wycenę ustalamy indywidualnie dopiero po teście, gdy system sprawdzi się w praktyce.
+            Szukam trzech firm instalujących fotowoltaikę i magazyny energii, które jako pierwsze przetestują system na realnych zleceniach.
+            Przez <strong>30 dni</strong> pracujecie za darmo i bez zobowiązań — potem obowiązuje prosty, stały miesięczny abonament za całą firmę, <strong>0 zł prowizji od wygenerowanych ofert i umów, bez limitu wycen</strong>.
           </p>
         </div>
       </div>
@@ -234,45 +307,57 @@
         <li class="process-step reveal-on-scroll">
           <span class="step-num">KROK 01</span>
           <h3>Pokaz online — 15 minut</h3>
-          <p>Pokazuję system na żywo na przykładowym dachu z Waszego regionu. Bez prezentacji w PowerPoincie i bez zobowiązań.</p>
+          <p>Pokazuję system na żywo na wybranym dachu z Waszego regionu i przeglądamy 10-stronicową ofertę PDF z kalkulacją PME 2. Bez slajdów i bez zobowiązań.</p>
         </li>
         <li class="process-step reveal-on-scroll">
           <span class="step-num">KROK 02</span>
           <h3>Uruchomienie — do 14 dni</h3>
-          <p>Importuję Wasze dane z Excela (CSV/XLSX), wgrywam cenniki i podpinam formularz ze strony WWW (np. WordPress) lub skrzynkę e-mail.</p>
+          <p>Osobiście wgrywam Wasz katalog sprzętu i cennik (CSV/XLSX), ustawiam branding PDF firmy i podpinam formularz z WWW (webhook &lt; 1 s) oraz e-maila.</p>
         </li>
         <li class="process-step reveal-on-scroll">
           <span class="step-num">KROK 03</span>
-          <h3>Okres testowy, potem wycena</h3>
-          <p>Pracujecie na prawdziwych zleceniach. Cenę ustalamy indywidualnie dopiero po okresie testowym — zależnie od liczby handlowców i zakresu.</p>
+          <h3>30 dni testu, potem stały abonament</h3>
+          <p>Testujecie system przez 30 dni na prawdziwych zleceniach. Po teście: stały abonament za całą firmę dopasowany do zespołu, 0 zł prowizji od ofert i umów.</p>
         </li>
       </ol>
 
       <div class="faq-list">
         <details class="faq-item reveal-on-scroll">
-          <summary>Ile to kosztuje?</summary>
-          <p>Pokaz na żywo i okres testowy w pilotażu są bezpłatne. Cenę ustalamy indywidualnie dopiero po okresie testowym, zależnie od liczby handlowców i zakresu wdrożenia.</p>
+          <summary>Ile trwa pilotaż i ile kosztuje system po okresie próbnym?</summary>
+          <p>Pokaz na żywo, uruchomienie do 14 dni oraz 30-dniowy pilotaż z Waszym katalogiem i brandingiem są całkowicie bezpłatne i bez zobowiązań. Po 30 dniach obowiązuje stały miesięczny abonament za całą firmę — bez limitu wycen i z 0 zł prowizji od wygenerowanych ofert i umów. Konkretny wariant dobieramy wspólnie do wielkości zespołu.</p>
         </details>
         <details class="faq-item reveal-on-scroll">
-          <summary>Mamy wszystko w Excelu. Co z naszymi danymi?</summary>
-          <p>Importujemy je z plików CSV/XLSX. W każdej chwili możecie wyeksportować całą bazę — dane należą wyłącznie do Was.</p>
+          <summary>Czy kalkulator i PDF obsługują program „Przydomowe Magazyny Energii” (PME 2) i ulgę PIT?</summary>
+          <p>Tak. Wygasłe programy dopłat zostały całkowicie wyłączone. Domyślnie oferta startuje z wartością 0 zł dotacji i 0% ulgi PIT, dopóki handlowiec jawnie ich nie włączy. Kreator i 10-stronicowy PDF obsługują pełne reguły PME 2: min. 10 kWh, pojemność &ge; 2× moc PV (kWp), limity 30% / 800 zł za kWh, progi 16 000 zł (Net-billing) i 8 000 zł (Net-metering) oraz premie UE (+1 000 / +2 000 zł, do 19 000 zł), a także ulgę termomodernizacyjną PIT.</p>
         </details>
         <details class="faq-item reveal-on-scroll">
-          <summary>Gdzie są przechowywane dane klientów?</summary>
-          <p>Na serwerach w Unii Europejskiej. Numery PESEL są szyfrowane, a ceny i marże liczone po stronie serwera, więc nie da się ich zmienić w przeglądarce.</p>
+          <summary>Mamy wszystko w Excelu. Co z naszymi danymi, RODO i eksportem?</summary>
+          <p>Importujemy Wasze cenniki i bazę z plików CSV/XLSX. Dane systemu są przechowywane na serwerach w Unii Europejskiej, numery PESEL są szyfrowane, a na start pilotażu możemy podpisać umowę powierzenia przetwarzania danych (art. 28 RODO). W każdej chwili wyeksportujecie całą bazę — dane należą wyłącznie do Was.</p>
         </details>
         <details class="faq-item reveal-on-scroll">
-          <summary>Czy handlowiec skorzysta z tego u klienta albo na dachu?</summary>
-          <p>Tak. System działa w przeglądarce na telefonie i tablecie, bez instalowania aplikacji. Potrzebny jest dostęp do internetu.</p>
+          <summary>Czy handlowiec skorzysta z tego u klienta albo przy słabym zasięgu?</summary>
+          <p>System działa w przeglądarce na telefonie, tablecie i komputerze bez instalowania aplikacji i wymaga internetu. Przy słabym zasięgu na dachu handlowiec może wcześniej przygotować obrys dachu w biurze na Wi-Fi, a u klienta otworzyć gotową ofertę z telefonu i skorygować wariant przez LTE.</p>
         </details>
         <details class="faq-item reveal-on-scroll">
-          <summary>Jak zapytania ze strony trafiają do systemu?</summary>
-          <p>Formularz na Waszej stronie (np. WordPress) albo wiadomość e-mail automatycznie tworzy kartę klienta w CRM — nikt nie musi niczego przepisywać.</p>
+          <summary>Jak zapytania ze strony WWW i e-maila trafiają do systemu?</summary>
+          <p>Formularz z Waszej strony WWW (np. WordPress) przesyła zgłoszenie na endpoint webhook w czasie poniżej 1 sekundy, zapisując potwierdzenie zgody RODO i zakładając kartę leada bezpośrednio na tablicy Kanban. Obsługiwany jest także import z wiadomości e-mail.</p>
+        </details>
+        <details class="faq-item reveal-on-scroll">
+          <summary>Dlaczego w pilotażu przyjmuję tylko 3 firmy naraz?</summary>
+          <p>Każdej firmie pilotażowej osobiście konfiguruję katalog sprzętu z XLSX, dopasowuję szablony PDF pod jej branding i weryfikuję integrację z formularzem WWW w ciągu do 14 dni, bez angażowania Waszego zespołu IT.</p>
         </details>
       </div>
 
       <div class="pilot-actions">
-        <a href="#kontakt" class="btn-primary" id="pilot-apply-btn">Umów 15-min pokaz na żywo</a>
+        <a href="#kontakt" class="btn-primary" id="pilot-apply-btn">Zgłoś firmę do pilotażu (3 miejsca)</a>
+        <a
+          href="przykladowa-oferta-installercrm.pdf?v=20261218"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary"
+        >
+          Zobacz przykładową ofertę PDF (10 str.) &#8599;
+        </a>
       </div>
     </section>
 
@@ -291,12 +376,12 @@
             <img class="author-photo" src="author-andrzej-kowalczyk.jpg" alt="Andrzej Kowalczyk — twórca InstallerCRM (Kowal Labs)" width="480" height="480">
             <figcaption class="author-meta">
               <span class="author-name">Andrzej Kowalczyk</span>
-              <span class="author-role">Kowal Labs · twórca InstallerCRM dla firm OZE</span>
+              <span class="author-role">Kowal Labs · twórca InstallerCRM dla firm PV</span>
             </figcaption>
           </figure>
           <h3>Porozmawiajmy o Waszej firmie</h3>
           <p>
-            Nazywam się <strong>Andrzej Kowalczyk</strong> (Kowal Labs). Projektuję i wdrażam oprogramowanie B2B dla polskich firm instalacyjnych (PV i pompy ciepła): wycena dachu na mapie, automatyczne listy materiałów, oferty PDF z ROI i obsługa zapytań z WWW.
+            Nazywam się <strong>Andrzej Kowalczyk</strong> (Kowal Labs). Projektuję i wdrażam oprogramowanie B2B dla polskich firm instalujących fotowoltaikę i magazyny energii: wycena dachu na mapie i zdjęciu, automatyczne listy materiałów, oferty PDF z ROI (Net-billing, PME 2) i obsługa zapytań z WWW.
           </p>
           <p class="contact-sla">Oddzwaniam i odpisuję zazwyczaj tego samego dnia roboczego.</p>
           <div class="email-copy-box">
@@ -328,11 +413,11 @@
             </a>
           </div>
           <div class="security-note">
-            DANE W UE // Brak ciasteczek śledzących i zewnętrznych skryptów — bezpieczna wysyłka formularza przez Cloudflare Pages.
+            DANE SYSTEMU W UE // Szyfrowanie PESEL, eksport CSV/XLSX i umowa powierzenia RODO (art. 28). Formularz WWW bez trackerów działa przez Cloudflare Pages.
           </div>
         </div>
 
-        <form class="contact-form" id="contact-form" novalidate>
+        <form class="contact-form" id="contact-form" aria-labelledby="contact-heading" novalidate>
           <div class="hp-field" aria-hidden="true">
             <label for="hp-website">Pole techniczne (pozostaw puste)</label>
             <input type="text" id="hp-website" name="hp_website" tabindex="-1" autocomplete="off">
@@ -340,30 +425,79 @@
 
           <div class="form-row">
             <div class="field-group">
-              <label class="field-label" for="sender-name">Imię / Nazwa firmy *</label>
-              <input class="field-control" type="text" id="sender-name" name="name" required aria-describedby="err-name" placeholder="Jan Kowalski / Solar-Tech Sp. z o.o.">
-              <span class="field-error" id="err-name" aria-live="polite"></span>
+              <label class="field-label" for="sender-name">Imię / Nazwa firmy <span aria-hidden="true">*</span></label>
+              <input
+                class="field-control"
+                type="text"
+                id="sender-name"
+                name="name"
+                autocomplete="name"
+                maxlength="120"
+                required
+                data-error="err-name"
+                placeholder="Jan Kowalski / Solar-Tech Sp. z o.o."
+              >
+              <span class="field-error" id="err-name"></span>
             </div>
             <div class="field-group">
-              <label class="field-label" for="sender-email">Adres e-mail *</label>
-              <input class="field-control" type="email" id="sender-email" name="email" required aria-describedby="err-email" placeholder="jan@firma.pl">
-              <span class="field-error" id="err-email" aria-live="polite"></span>
+              <label class="field-label" for="sender-email">Adres e-mail <span aria-hidden="true">*</span></label>
+              <input
+                class="field-control"
+                type="email"
+                id="sender-email"
+                name="email"
+                autocomplete="email"
+                inputmode="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                maxlength="254"
+                required
+                data-error="err-email"
+                placeholder="jan@firma.pl"
+              >
+              <span class="field-error" id="err-email"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label class="field-label" for="sender-phone">Telefon kontaktowy (opcjonalnie)</label>
+              <input
+                class="field-control"
+                type="tel"
+                id="sender-phone"
+                name="phone"
+                autocomplete="tel"
+                inputmode="tel"
+                maxlength="30"
+                data-error="err-phone"
+                placeholder="+48 600 123 456"
+              >
+              <span class="field-error" id="err-phone"></span>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sender-scope">Czego dotyczy rozmowa</label>
+              <select class="field-control" id="sender-scope" name="scope">
+                <option value="Wdrożenie systemu B2B / InstallerCRM">Umówienie 15-min pokazu na żywo (InstallerCRM)</option>
+                <option value="Pilotaż InstallerCRM (3 miejsca)">Zgłoszenie firmy do 30-dniowego pilotażu</option>
+                <option value="Automatyzacja procesów / Dedykowany system">Integracja formularza WWW / próbka PDF / pytania</option>
+              </select>
             </div>
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="sender-scope">Czego dotyczy rozmowa</label>
-            <select class="field-control" id="sender-scope" name="scope">
-              <option value="Wdrożenie systemu B2B / InstallerCRM">Umówienie 15-min pokazu na żywo (InstallerCRM)</option>
-              <option value="Pilotaż InstallerCRM (3 miejsca)">Zgłoszenie firmy do programu pilotażowego</option>
-              <option value="Automatyzacja procesów / Dedykowany system">Integracja formularza WWW / indywidualne potrzeby</option>
-            </select>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="sender-message">Kiedy pasuje 15-min pokaz lub krótkie pytanie *</label>
-            <textarea class="field-control" id="sender-message" name="message" required aria-describedby="err-message" placeholder="Napisz np. w jakich dniach pasuje 15-min pokaz na żywo, jaki region (pokażę na dachu z Waszej okolicy) i ilu macie handlowców..."></textarea>
-            <span class="field-error" id="err-message" aria-live="polite"></span>
+            <label class="field-label" for="sender-message">Kiedy pasuje 15-min pokaz lub krótkie pytanie <span aria-hidden="true">*</span></label>
+            <textarea
+              class="field-control"
+              id="sender-message"
+              name="message"
+              maxlength="4000"
+              required
+              data-error="err-message"
+              placeholder="Napisz np. w jakich dniach pasuje 15-min pokaz na żywo, jaki region (pokażę na dachu z Waszej okolicy) i ilu macie handlowców..."
+            ></textarea>
+            <span class="field-error" id="err-message"></span>
           </div>
 
           <div class="form-actions">
@@ -375,7 +509,7 @@
             <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
           </div>
           <p class="form-privacy" id="form-privacy">
-            Administratorem danych z formularza jest Andrzej Kowalczyk (Kowal Labs). Imię, e-mail i treść wiadomości wykorzystuję wyłącznie do odpowiedzi na zapytanie (art. 6 ust. 1 lit. b i f RODO) i nie przekazuję ich w celach marketingowych. Formularz działa na infrastrukturze Cloudflare, a wiadomość jest dostarczana przez dostawcę poczty transakcyjnej. Masz prawo dostępu do danych, ich sprostowania i usunięcia — napisz na kowalenko2201@gmail.com.
+            Administratorem danych z formularza jest Andrzej Kowalczyk (Kowal Labs). Imię, e-mail, numer telefonu (jeśli podany) i treść wiadomości wykorzystuję wyłącznie do odpowiedzi na zapytanie (art. 6 ust. 1 lit. b i f RODO) i nie przekazuję ich w celach marketingowych. Formularz działa na infrastrukturze Cloudflare, a wiadomość jest dostarczana przez dostawcę poczty transakcyjnej. Masz prawo dostępu do danych, ich sprostowania i usunięcia — napisz na kowalenko2201@gmail.com.
           </p>
         </form>
       </div>
@@ -395,7 +529,7 @@
           class="footer-link"
         >LinkedIn</a>)
       </span>
-      <span>SYSTEM B2B DLA FIRM PV &amp; HVAC · PROGRAM PILOTAŻOWY</span>
+      <span>SYSTEM B2B DLA FIRM PV &amp; MAGAZYNÓW ENERGII · 30-DNIOWY PILOTAŻ</span>
     </div>
   </footer>
 

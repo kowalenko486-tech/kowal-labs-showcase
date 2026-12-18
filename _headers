@@ -8,8 +8,23 @@
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'self' mailto:; frame-ancestors 'none';
 
+/og-image.jpg
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=604800
+
+/*.jpg
+  Cache-Control: public, max-age=604800
+
 /*.mp4
   Cache-Control: public, max-age=31536000, immutable
+
+/*.vtt
+  Content-Type: text/vtt; charset=utf-8
+  Cache-Control: public, max-age=604800
+
+/*.pdf
+  Content-Type: application/pdf
+  Cache-Control: public, max-age=604800
 
 /styles.css
   Cache-Control: public, max-age=86400
