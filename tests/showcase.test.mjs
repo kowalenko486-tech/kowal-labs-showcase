@@ -606,7 +606,7 @@ test("Static security, CSP connect-src, OZE-only focus, phone CTA & clean assets
   assert.match(html, /<link\s+rel="canonical"\s+href="https:\/\/www\.kowalenkotech\.pl\/"/i);
   assert.match(html, /<meta\s+property="og:image"\s+content="https:\/\/www\.kowalenkotech\.pl\/og-image\.jpg"/i);
   assert.match(html, /<meta\s+name="twitter:card"\s+content="summary_large_image"/i);
-  assert.match(headers, /\/og-image\.jpg[\s\S]*Cross-Origin-Resource-Policy:\s*cross-origin/i);
+  assert.match(headers, /\/og-image\.jpg[\s\S]*!\s+Cross-Origin-Resource-Policy[\s\S]*Cross-Origin-Resource-Policy:\s*cross-origin/i);
   assert.match(headers, /\/\*\.pdf[\s\S]*Content-Type:\s*application\/pdf/i);
 
   const samplePdfPath = path.join(ROOT_DIR, "przykladowa-oferta-installercrm.pdf");
