@@ -242,7 +242,9 @@ function matchesSelector(node, selector) {
 
 function mountAppHarness({
   supportsIntersectionObserver = true,
-  fetchImpl = null
+  fetchImpl = null,
+  prefersReducedMotion = false,
+  supportsElementViewTransition = false
 } = {}) {
   const appCode = readWorkspaceFile("app.js");
 
@@ -250,6 +252,7 @@ function mountAppHarness({
   const winListeners = new Map();
   const clipboardWrites = [];
   const fetchCalls = [];
+  const viewTransitionCalls = [];
   const locationObj = {
     href: "https://kowallabs.test/",
     hash: "",
@@ -271,6 +274,15 @@ function mountAppHarness({
   const crmTabs = createFakeElement("div", "crm-tabs");
   const crmModuleDetail = createFakeElement("div", "crm-module-card");
   crmModuleDetail.id = "crm-module-detail";
+  if (supportsElementViewTransition) {
+    crmModuleDetail.startViewTransition = (updateCallback) => {
+      viewTransitionCalls.push("crmModuleDetail");
+      if (typeof updateCallback === "function") {
+        updateCallback();
+      }
+      return { ready: Promise.resolve(), finished: Promise.resolve() };
+    };
+  }
   const crmDeviceFrame = createFakeElement("div", "crm-device-frame");
   const crmDemoVideo = createFakeElement("video", "crm-demo-video");
   crmDemoVideo.setAttribute("src", "crm-01-cad-bom.mp4?v=20261218");
@@ -443,7 +455,10 @@ function mountAppHarness({
       }
       return defaultFetch(url, init);
     },
-    matchMedia() {
+    matchMedia(query) {
+      if (String(query || "").includes("prefers-reduced-motion: reduce")) {
+        return { matches: Boolean(prefersReducedMotion) };
+      }
       return { matches: false };
     },
     requestAnimationFrame(cb) {
@@ -509,6 +524,7 @@ function mountAppHarness({
     clipboardWrites,
     fetchCalls,
     observers,
+    viewTransitionCalls,
     elements: {
       body,
       header,
@@ -690,6 +706,68 @@ test("Happy Path: WAI-ARIA video tabs switch between 2 InstallerCRM clips, capti
   secondTabRef.dispatchEvent({ type: "keydown", key: "ArrowLeft", target: secondTabRef });
   assert.ok(document.activeElement === crmButtons[0]);
   assert.equal(elements.crmDemoVideo.getAttribute("src"), "crm-01-cad-bom.mp4?v=20261218");
+});
+
+test("Motion, Scoped View Transitions & Reduced-Motion: tactile CSS invariants, element-scoped transition, fallback stagger class, and reduced-motion bypass", () => {
+  const css = readWorkspaceFile("styles.css");
+  const js = readWorkspaceFile("app.js");
+
+  // Strict CSS & CSP motion invariants
+  assert.match(css, /@media\s*\(\s*prefers-reduced-motion:\s*no-preference\s*\)/);
+  assert.match(css, /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)/);
+  assert.match(
+    css,
+    /@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)[\s\S]*::view-transition-group\(\*\)[\s\S]*animation:\s*none\s*!important/
+  );
+  assert.doesNotMatch(css, /\btransition:\s*all\b/i, "styles.css must animate explicit properties instead of transition: all");
+  assert.doesNotMatch(js, /\.style\b/, "app.js must never mutate inline element.style properties");
+  assert.doesNotMatch(js, /setAttribute\(\s*["']style["']/i, "app.js must never inject inline style attributes");
+
+  // Happy Path: element-scoped startViewTransition runs on crmModuleDetail without adding CSS fallback keyframe class
+  const scopedVtRun = mountAppHarness({
+    supportsElementViewTransition: true,
+    prefersReducedMotion: false
+  });
+  const scopedTabs = scopedVtRun.elements.crmTabs.querySelectorAll('[role="tab"]');
+  assert.equal(scopedVtRun.elements.crmModuleDetail.classList.contains("has-tab-motion"), false);
+  scopedTabs[1].click();
+  assert.equal(scopedVtRun.viewTransitionCalls.length, 1);
+  assert.equal(scopedVtRun.elements.crmDemoVideo.getAttribute("src"), "crm-03-oferta.mp4?v=20261218");
+  assert.equal(
+    scopedVtRun.elements.crmModuleDetail.classList.contains("has-tab-motion"),
+    false,
+    "has-tab-motion must stay off during scoped View Transition so ::view-transition-new snapshots opaque DOM"
+  );
+
+  // Edge Case: fallback without Element.prototype.startViewTransition adds has-tab-motion after initial render
+  const fallbackRun = mountAppHarness({
+    supportsElementViewTransition: false,
+    prefersReducedMotion: false
+  });
+  const fallbackTabs = fallbackRun.elements.crmTabs.querySelectorAll('[role="tab"]');
+  assert.equal(
+    fallbackRun.elements.crmModuleDetail.classList.contains("has-tab-motion"),
+    false,
+    "Initial page load must not animate panel detail to protect LCP"
+  );
+  fallbackTabs[1].click();
+  assert.equal(fallbackRun.elements.crmModuleDetail.classList.contains("has-tab-motion"), true);
+  assert.equal(fallbackRun.elements.crmDemoVideo.getAttribute("src"), "crm-03-oferta.mp4?v=20261218");
+  fallbackTabs[1].click();
+  assert.equal(fallbackRun.elements.crmDemoVideo.getAttribute("src"), "crm-03-oferta.mp4?v=20261218");
+
+  // Reduced-Motion Guard: skips startViewTransition, skips has-tab-motion, and blocks video autoplay
+  const reducedRun = mountAppHarness({
+    supportsElementViewTransition: true,
+    prefersReducedMotion: true
+  });
+  reducedRun.observers[0].trigger(true);
+  assert.equal(reducedRun.elements.crmDemoVideo.paused, true, "Video must not autoplay under prefers-reduced-motion: reduce");
+  const reducedTabs = reducedRun.elements.crmTabs.querySelectorAll('[role="tab"]');
+  reducedTabs[1].click();
+  assert.equal(reducedRun.viewTransitionCalls.length, 0);
+  assert.equal(reducedRun.elements.crmModuleDetail.classList.contains("has-tab-motion"), false);
+  assert.equal(reducedRun.elements.crmDemoVideo.getAttribute("src"), "crm-03-oferta.mp4?v=20261218");
 });
 
 test("Happy Path: Drawer opens for technical spec including direct 10-page PDF link, sets inert and restores focus", () => {

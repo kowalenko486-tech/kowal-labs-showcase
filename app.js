@@ -484,6 +484,43 @@
     }
   }
 
+  function switchCrmModule(nextKey) {
+    if (!nextKey || nextKey === state.activeCrmKey) {
+      return;
+    }
+
+    if (prefersReducedMotion()) {
+      state.activeCrmKey = nextKey;
+      if (dom.crmModuleDetail) {
+        dom.crmModuleDetail.classList.remove("has-tab-motion");
+      }
+      renderCrmShowcase();
+      return;
+    }
+
+    if (dom.crmModuleDetail && typeof dom.crmModuleDetail.startViewTransition === "function") {
+      dom.crmModuleDetail.classList.remove("has-tab-motion");
+      try {
+        const transition = dom.crmModuleDetail.startViewTransition(function () {
+          state.activeCrmKey = nextKey;
+          renderCrmShowcase();
+        });
+        if (transition && transition.ready && typeof transition.ready.catch === "function") {
+          transition.ready.catch(function () {});
+        }
+        return;
+      } catch (_vtErr) {
+        // Fall through to synchronous update + CSS stagger fallback
+      }
+    }
+
+    state.activeCrmKey = nextKey;
+    if (dom.crmModuleDetail) {
+      dom.crmModuleDetail.classList.add("has-tab-motion");
+    }
+    renderCrmShowcase();
+  }
+
   function updateAudioButtonUi(isEnabled) {
     dom.crmAudioToggle.setAttribute("aria-pressed", isEnabled ? "true" : "false");
     dom.crmAudioToggle.textContent = isEnabled ? "Dźwięk: WŁ." : "Dźwięk: WYŁ.";
@@ -757,7 +794,7 @@
       if (!state.activeDrawerOpen) {
         dom.drawerBackdrop.hidden = true;
       }
-    }, 180);
+    }, prefersReducedMotion() ? 0 : 220);
     if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === "function") {
       state.lastFocusedElement.focus();
     }
@@ -1157,8 +1194,7 @@
         return state.activeCrmKey;
       },
       onSelect: function (nextKey) {
-        state.activeCrmKey = nextKey;
-        renderCrmShowcase();
+        switchCrmModule(nextKey);
       },
       buildChildren: function (mod) {
         return [
